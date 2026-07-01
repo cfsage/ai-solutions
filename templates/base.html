@@ -27,7 +27,7 @@
                 <a href="{{ url_for('feedback') }}">Testimonials</a>
                 <a href="{{ url_for('articles') }}">Blog</a>
                 <a href="{{ url_for('gallery') }}">Gallery</a>
-                <a href="{{ url_for('contact') }}" class="btn-nav">Book demo</a>
+                <a href="{{ url_for('contact') }}" class="btn-nav">Contact us</a>
                 {% if session.get('admin_logged_in') %}
                 <a href="{{ url_for('admin_dashboard') }}" class="admin-link">Dashboard</a>
                 {% else %}
