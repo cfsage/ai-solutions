@@ -1,0 +1,548 @@
+{% extends 'base.html' %}
+{% block title %}Book a Demo | AI-Solutions{% endblock %}
+{% block meta_desc %}Schedule a 30-minute demo with our Solutions team. Pick a date and time that works for you.{% endblock %}
+
+{% block content %}
+<style>
+    /* ── Booking Layout ── */
+    .booking-layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 0;
+        background: var(--card-bg);
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        min-height: 560px;
+    }
+
+    /* ── Left Panel: Rep Info ── */
+    .booking-rep {
+        background: var(--bg-warm);
+        padding: var(--space-2xl);
+        border-right: var(--border-w) solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+    }
+    .rep-profile {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        margin-bottom: var(--space-xl);
+    }
+    .rep-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        object-fit: cover;
+    }
+    .rep-name {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--text-primary);
+    }
+    .rep-role {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .booking-title {
+        font-size: 1.5rem;
+        font-weight: 800;
+        font-style: italic;
+        color: var(--text-primary);
+        margin-bottom: var(--space-xl);
+    }
+
+    .booking-details {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        margin-bottom: var(--space-xl);
+    }
+    .booking-detail-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+    .booking-detail-icon {
+        font-size: 1rem;
+        width: 20px;
+        text-align: center;
+    }
+
+    .booking-sep {
+        border: none;
+        border-top: 1px dashed var(--border-light);
+        margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    .booking-desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    /* ── Right Panel: Calendar + Slots ── */
+    .booking-picker {
+        padding: var(--space-2xl);
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Calendar Header */
+    .cal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-lg);
+    }
+    .cal-month-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+    .cal-nav {
+        display: flex;
+        gap: 0.4rem;
+    }
+    .cal-nav-btn {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+    .cal-nav-btn:hover {
+        background: var(--bg-warm);
+        border-color: var(--text-muted);
+    }
+
+    /* Calendar Grid */
+    .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0;
+        margin-bottom: var(--space-xl);
+    }
+    .cal-day-label {
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        padding: 0.5rem 0;
+    }
+    .cal-day {
+        text-align: center;
+        padding: 0.65rem 0;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        cursor: default;
+        border: 1px solid transparent;
+        transition: var(--transition);
+        position: relative;
+    }
+    .cal-day.empty {
+        cursor: default;
+    }
+    .cal-day.available {
+        cursor: pointer;
+        color: var(--text-primary);
+        font-weight: 700;
+        background: var(--bg-warm);
+        border-color: var(--border-light);
+        border-radius: var(--radius);
+    }
+    .cal-day.available:hover {
+        border-color: var(--accent);
+        background: var(--accent-light);
+    }
+    .cal-day.selected {
+        background: var(--accent) !important;
+        color: #fff !important;
+        border-color: var(--accent) !important;
+        border-radius: var(--radius);
+    }
+    .cal-day.today {
+        border-color: var(--accent);
+        border-radius: var(--radius);
+    }
+    .cal-day.past {
+        color: var(--text-muted);
+        opacity: 0.4;
+    }
+
+    /* Time Slots */
+    .slots-section {
+        margin-top: auto;
+    }
+    .slots-date-label {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: var(--space-md);
+    }
+    .slots-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-xl);
+    }
+    .slot-btn {
+        padding: 0.5rem 1rem;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    .slot-btn:hover {
+        border-color: var(--accent);
+        background: var(--accent-light);
+    }
+    .slot-btn.selected {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+    }
+    .slot-btn.unavailable {
+        color: var(--text-muted);
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    /* Confirm Button */
+    .booking-confirm-row {
+        display: flex;
+        justify-content: flex-end;
+    }
+    .btn-confirm {
+        background: var(--accent-gradient);
+        color: #fff;
+        padding: 0.7rem 2rem;
+        border: none;
+        border-radius: var(--radius);
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: var(--shadow-md);
+        transition: transform var(--transition), box-shadow var(--transition);
+        display: none;
+    }
+    .btn-confirm.visible {
+        display: inline-block;
+    }
+    .btn-confirm:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+    }
+
+    /* Confirmation Modal */
+    .booking-confirmed {
+        display: none;
+        text-align: center;
+        padding: var(--space-3xl) var(--space-xl);
+    }
+    .booking-confirmed.show {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .confirm-check {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--success-bg);
+        color: var(--success);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: var(--space-lg);
+    }
+    .confirm-msg h3 {
+        font-size: 1.4rem;
+        margin-bottom: var(--space-sm);
+    }
+    .confirm-msg p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+        .booking-layout {
+            grid-template-columns: 1fr;
+        }
+        .booking-rep {
+            border-right: none;
+            border-bottom: var(--border-w) solid var(--border-light);
+        }
+    }
+</style>
+
+<section class="section">
+    <div class="container" style="max-width: 960px;">
+        <div class="section-header">
+            <p class="uppercase-label">Schedule a Call</p>
+            <h2>Book a Demo</h2>
+        </div>
+
+        <div class="booking-layout">
+            <!-- Left: Rep Info -->
+            <div class="booking-rep">
+                <div class="rep-profile">
+                    <img src="https://i.pravatar.cc/150?img=33" alt="Sam Patel" class="rep-avatar">
+                    <div>
+                        <div class="rep-name">Sam Patel</div>
+                        <div class="rep-role">Solutions Engineer</div>
+                    </div>
+                </div>
+
+                <div class="booking-title">30-min demo</div>
+
+                <div class="booking-details">
+                    <div class="booking-detail-item">
+                        <span class="booking-detail-icon">⏱</span>
+                        <span>30 min</span>
+                    </div>
+                    <div class="booking-detail-item">
+                        <span class="booking-detail-icon">📹</span>
+                        <span>Web call</span>
+                    </div>
+                    <div class="booking-detail-item">
+                        <span class="booking-detail-icon">🌐</span>
+                        <span>Detects your timezone</span>
+                    </div>
+                </div>
+
+                <hr class="booking-sep">
+
+                <p class="booking-desc">
+                    See our platform in action — onboarding automation, AI-powered support, and compliance tools.
+                    We'll tailor the walkthrough to your team's needs.
+                </p>
+            </div>
+
+            <!-- Right: Calendar + Slots -->
+            <div class="booking-picker" id="booking-picker">
+                <!-- Calendar Header -->
+                <div class="cal-header">
+                    <span class="cal-month-title" id="cal-month-title"></span>
+                    <div class="cal-nav">
+                        <button class="cal-nav-btn" id="cal-prev">‹</button>
+                        <button class="cal-nav-btn" id="cal-next">›</button>
+                    </div>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="cal-grid" id="cal-grid"></div>
+
+                <!-- Time Slots -->
+                <div class="slots-section" id="slots-section" style="display:none;">
+                    <div class="slots-date-label" id="slots-date-label"></div>
+                    <div class="slots-grid" id="slots-grid"></div>
+                    <div class="booking-confirm-row">
+                        <button class="btn-confirm" id="btn-confirm">Confirm →</button>
+                    </div>
+                </div>
+
+                <!-- Confirmation -->
+                <div class="booking-confirmed" id="booking-confirmed">
+                    <div class="confirm-check">✓</div>
+                    <div class="confirm-msg">
+                        <h3>Demo booked!</h3>
+                        <p id="confirm-details"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function() {
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const dayLabels = ['M','T','W','Th','F','Sa','Su'];
+
+    // Available time slots
+    const availableSlots = ['09:00','09:30','10:00','10:30','11:00','13:00','13:30','14:00','14:30','15:00'];
+
+    // Simulate some available days (Mon-Fri only, random availability)
+    function isAvailable(year, month, day) {
+        const d = new Date(year, month, day);
+        const dow = d.getDay(); // 0=Sun
+        if (dow === 0 || dow === 6) return false; // weekends off
+        // Past days unavailable
+        const today = new Date();
+        today.setHours(0,0,0,0);
+        if (d < today) return false;
+        return true;
+    }
+
+    let currentYear, currentMonth;
+    let selectedDay = null;
+    let selectedSlot = null;
+
+    const now = new Date();
+    currentYear = now.getFullYear();
+    currentMonth = now.getMonth();
+
+    const calGrid = document.getElementById('cal-grid');
+    const calTitle = document.getElementById('cal-month-title');
+    const slotsSection = document.getElementById('slots-section');
+    const slotsDateLabel = document.getElementById('slots-date-label');
+    const slotsGrid = document.getElementById('slots-grid');
+    const btnConfirm = document.getElementById('btn-confirm');
+    const confirmedEl = document.getElementById('booking-confirmed');
+    const confirmDetails = document.getElementById('confirm-details');
+
+    function renderCalendar() {
+        calTitle.textContent = monthNames[currentMonth] + ' ' + currentYear;
+        calGrid.innerHTML = '';
+
+        // Day labels
+        dayLabels.forEach(l => {
+            const el = document.createElement('div');
+            el.className = 'cal-day-label';
+            el.textContent = l;
+            calGrid.appendChild(el);
+        });
+
+        const firstDay = new Date(currentYear, currentMonth, 1);
+        let startDow = firstDay.getDay(); // 0=Sun
+        // Convert to Mon=0: (dow+6)%7
+        startDow = (startDow + 6) % 7;
+
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const today = new Date();
+
+        // Empty cells before first day
+        for (let i = 0; i < startDow; i++) {
+            const el = document.createElement('div');
+            el.className = 'cal-day empty';
+            calGrid.appendChild(el);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const el = document.createElement('div');
+            el.className = 'cal-day';
+            el.textContent = d;
+
+            const dateObj = new Date(currentYear, currentMonth, d);
+            const todayCompare = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+            if (dateObj.getTime() === todayCompare.getTime()) {
+                el.classList.add('today');
+            }
+
+            if (isAvailable(currentYear, currentMonth, d)) {
+                el.classList.add('available');
+                el.addEventListener('click', () => selectDay(d, el));
+            } else if (dateObj < todayCompare) {
+                el.classList.add('past');
+            }
+
+            if (selectedDay === d) {
+                el.classList.add('selected');
+            }
+
+            calGrid.appendChild(el);
+        }
+    }
+
+    function selectDay(day, el) {
+        selectedDay = day;
+        selectedSlot = null;
+
+        // Re-render to update selected state
+        renderCalendar();
+
+        // Show slots
+        const dateObj = new Date(currentYear, currentMonth, day);
+        const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'short' });
+        const monthName = monthNames[currentMonth];
+        slotsDateLabel.textContent = dayName + ', ' + monthName + ' ' + day;
+
+        slotsGrid.innerHTML = '';
+        availableSlots.forEach(slot => {
+            const btn = document.createElement('button');
+            btn.className = 'slot-btn';
+            btn.textContent = slot;
+
+            // Randomly make some unavailable for realism
+            const hash = (day * 7 + parseInt(slot)) % 5;
+            if (hash === 0) {
+                btn.classList.add('unavailable');
+                btn.disabled = true;
+            } else {
+                btn.addEventListener('click', () => selectSlot(slot, btn));
+            }
+
+            slotsGrid.appendChild(btn);
+        });
+
+        slotsSection.style.display = '';
+        btnConfirm.classList.remove('visible');
+        btnConfirm.textContent = 'Confirm →';
+    }
+
+    function selectSlot(slot, btn) {
+        selectedSlot = slot;
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        btnConfirm.textContent = 'Confirm ' + slot + ' →';
+        btnConfirm.classList.add('visible');
+    }
+
+    btnConfirm.addEventListener('click', function() {
+        const monthName = monthNames[currentMonth];
+        confirmDetails.textContent = monthName + ' ' + selectedDay + ', ' + currentYear + ' at ' + selectedSlot + ' · 30 min · Web call with Sam Patel';
+
+        // Hide picker, show confirmation
+        document.querySelector('.cal-header').style.display = 'none';
+        calGrid.style.display = 'none';
+        slotsSection.style.display = 'none';
+        confirmedEl.classList.add('show');
+    });
+
+    document.getElementById('cal-prev').addEventListener('click', function() {
+        currentMonth--;
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        selectedDay = null;
+        slotsSection.style.display = 'none';
+        renderCalendar();
+    });
+
+    document.getElementById('cal-next').addEventListener('click', function() {
+        currentMonth++;
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+        selectedDay = null;
+        slotsSection.style.display = 'none';
+        renderCalendar();
+    });
+
+    renderCalendar();
+})();
+</script>
+{% endblock %}

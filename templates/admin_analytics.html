@@ -1,0 +1,515 @@
+{% extends 'base.html' %}
+{% block title %}Admin Analytics | AI-Solutions{% endblock %}
+
+{% block content %}
+<style>
+    /* ── Admin Sub-Navigation (shared) ── */
+    .admin-subnav {
+        background: var(--card-bg);
+        border-bottom: var(--border-w) solid var(--border-light);
+        padding: 0.85rem var(--space-xl);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--space-xl)) 0;
+        position: relative;
+        z-index: 10;
+    }
+    .admin-subnav-left {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xl);
+    }
+    .admin-subnav-brand {
+        font-weight: 800;
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
+    .admin-subnav-links {
+        display: flex;
+        gap: var(--space-lg);
+    }
+    .admin-subnav-links a {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 2px;
+        transition: color var(--transition);
+    }
+    .admin-subnav-links a:hover { color: var(--text-primary); }
+    .admin-subnav-links a.active { color: var(--accent); }
+    .admin-subnav-links a.active::after {
+        content: '';
+        position: absolute;
+        bottom: -4px; left: 0; width: 100%; height: 2px;
+        background: var(--accent);
+    }
+    .admin-subnav-right {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+    .admin-subnav-right img {
+        width: 32px; height: 32px; border-radius: 50%;
+        border: var(--border-w) solid var(--border-light);
+    }
+    .admin-subnav-right .logout-btn {
+        font-size: 0.8rem; color: var(--text-muted);
+        text-decoration: underline; margin-left: var(--space-xs);
+    }
+    .admin-subnav-right .logout-btn:hover { color: var(--accent); }
+
+    /* ── Analytics Controls ── */
+    .analytics-controls {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-xl);
+    }
+    .analytics-select {
+        padding: 0.5rem 2rem 0.5rem 0.85rem;
+        background: var(--card-bg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="%236f737a" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>') no-repeat right 0.7rem center;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        appearance: none;
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+    .analytics-select option { background: var(--card-bg); color: var(--text-primary); }
+
+    /* ── Metric Cards ── */
+    .an-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-md);
+        margin-bottom: var(--space-xl);
+    }
+    .an-metric-card {
+        background: var(--card-bg);
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius-lg);
+        padding: var(--space-lg) var(--space-xl);
+        box-shadow: var(--shadow-sm);
+        transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .an-metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+    }
+    .an-metric-label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        font-weight: 700;
+        margin-bottom: var(--space-xs);
+        display: block;
+    }
+    .an-metric-value {
+        font-size: 2.2rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--text-primary);
+        display: block;
+    }
+    .an-metric-change {
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-top: 4px;
+        display: block;
+    }
+    .an-metric-change.positive { color: var(--success); }
+    .an-metric-change.negative { color: var(--accent); }
+
+    /* ── Charts Row ── */
+    .charts-row {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: var(--space-md);
+        margin-bottom: var(--space-md);
+    }
+    .chart-card {
+        background: var(--card-bg);
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius-lg);
+        padding: var(--space-xl);
+        box-shadow: var(--shadow-sm);
+    }
+    .chart-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-lg);
+    }
+    .chart-card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        font-style: italic;
+        color: var(--text-primary);
+    }
+    .chart-toggle {
+        display: flex;
+        gap: 0;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        overflow: hidden;
+    }
+    .chart-toggle-btn {
+        padding: 0.35rem 0.8rem;
+        font-family: var(--font-body);
+        font-size: 0.78rem;
+        font-weight: 600;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+    .chart-toggle-btn.active {
+        background: var(--accent);
+        color: #fff;
+    }
+    .chart-toggle-btn:not(.active):hover {
+        background: var(--bg-warm);
+    }
+
+    /* ── Line Chart (CSS) ── */
+    .line-chart-container {
+        position: relative;
+        height: 200px;
+        border-left: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--border-light);
+    }
+    .line-chart-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* ── Horizontal Bar Chart ── */
+    .hbar-row {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-md);
+    }
+    .hbar-label {
+        width: 110px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        text-align: right;
+        flex-shrink: 0;
+    }
+    .hbar-track {
+        flex: 1;
+        height: 20px;
+        background: var(--bg-warm);
+        border-radius: 3px;
+        overflow: hidden;
+        position: relative;
+    }
+    .hbar-fill {
+        height: 100%;
+        border-radius: 3px;
+        transition: width 0.8s ease;
+    }
+    .hbar-fill.primary { background: var(--accent); }
+    .hbar-fill.secondary { background: var(--text-muted); }
+    .hbar-value {
+        width: 36px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        text-align: right;
+        flex-shrink: 0;
+    }
+
+    /* ── Vertical Bar Chart ── */
+    .chart-card-full {
+        background: var(--card-bg);
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius-lg);
+        padding: var(--space-xl);
+        box-shadow: var(--shadow-sm);
+    }
+    .vbar-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 0;
+        height: 200px;
+        border-bottom: 1px solid var(--border-light);
+        padding: 0 var(--space-sm);
+    }
+    .vbar-col {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+        gap: 0;
+    }
+    .vbar-bar {
+        width: 65%;
+        max-width: 40px;
+        border-radius: 3px 3px 0 0;
+        transition: height 0.8s ease;
+        cursor: pointer;
+    }
+    .vbar-bar.default { background: var(--text-primary); }
+    .vbar-bar.highlight { background: var(--accent); }
+    .vbar-bar:hover { opacity: 0.8; }
+    .vbar-labels {
+        display: flex;
+        gap: 0;
+        padding: var(--space-sm) var(--space-sm) 0;
+    }
+    .vbar-label {
+        flex: 1;
+        text-align: center;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        writing-mode: vertical-lr;
+        transform: rotate(180deg);
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    .chart-subtitle {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .an-metrics { grid-template-columns: repeat(2, 1fr); }
+        .charts-row { grid-template-columns: 1fr; }
+        .admin-subnav {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+        .admin-subnav-left {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+    }
+</style>
+
+<!-- Admin Sub-Navigation -->
+<div class="admin-subnav">
+    <div class="admin-subnav-left">
+        <span class="admin-subnav-brand">AI·Solutions Admin</span>
+        <nav class="admin-subnav-links">
+            <a href="{{ url_for('admin_dashboard') }}">Inquiries</a>
+            <a href="{{ url_for('admin_analytics') }}" class="active">Analytics</a>
+            <a href="#">Testimonials</a>
+            <a href="#">Bookings</a>
+        </nav>
+    </div>
+    <div class="admin-subnav-right">
+        admin@ai-sol
+        <img src="https://i.pravatar.cc/150?img=11" alt="Admin avatar">
+        <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <!-- Controls -->
+        <div class="analytics-controls">
+            <select class="analytics-select">
+                <option>Last 30 days</option>
+                <option>Last 7 days</option>
+                <option>Last 90 days</option>
+                <option>All time</option>
+            </select>
+            <select class="analytics-select">
+                <option>Export ▾</option>
+                <option>PDF</option>
+                <option>CSV</option>
+            </select>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="an-metrics">
+            <div class="an-metric-card">
+                <span class="an-metric-label">Inquiries</span>
+                <span class="an-metric-value">412</span>
+                <span class="an-metric-change positive">+18%</span>
+            </div>
+            <div class="an-metric-card">
+                <span class="an-metric-label">Demos Booked</span>
+                <span class="an-metric-value">57</span>
+                <span class="an-metric-change positive">+9%</span>
+            </div>
+            <div class="an-metric-card">
+                <span class="an-metric-label">Avg Response</span>
+                <span class="an-metric-value">2.3h</span>
+                <span class="an-metric-change negative">−12m</span>
+            </div>
+            <div class="an-metric-card">
+                <span class="an-metric-label">Top Country</span>
+                <span class="an-metric-value">UK</span>
+                <span class="an-metric-change" style="color: var(--text-muted);">31%</span>
+            </div>
+        </div>
+
+        <!-- Charts Row: Line + Country Bars -->
+        <div class="charts-row">
+            <!-- Inquiries Over Time -->
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <span class="chart-card-title">Inquiries over time</span>
+                    <div class="chart-toggle">
+                        <button class="chart-toggle-btn" data-range="day">Day</button>
+                        <button class="chart-toggle-btn active" data-range="week">Week</button>
+                        <button class="chart-toggle-btn" data-range="month">Month</button>
+                    </div>
+                </div>
+                <div class="line-chart-container">
+                    <svg class="line-chart-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+                        <!-- Grid lines -->
+                        <line x1="0" y1="50" x2="600" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                        <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                        <line x1="0" y1="150" x2="600" y2="150" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+                        <!-- Dashed average line -->
+                        <line x1="0" y1="110" x2="600" y2="110" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="6,4"/>
+                        <!-- Area fill -->
+                        <polygon points="0,170 60,155 120,140 180,130 240,120 300,115 360,105 420,110 480,90 540,60 600,40 600,200 0,200"
+                                 fill="url(#areaGrad)" opacity="0.3"/>
+                        <!-- Line -->
+                        <polyline points="0,170 60,155 120,140 180,130 240,120 300,115 360,105 420,110 480,90 540,60 600,40"
+                                  fill="none" stroke="#FF318C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Dots -->
+                        <circle cx="0" cy="170" r="4" fill="#FF318C"/>
+                        <circle cx="120" cy="140" r="4" fill="#FF318C"/>
+                        <circle cx="240" cy="120" r="4" fill="#FF318C"/>
+                        <circle cx="360" cy="105" r="4" fill="#FF318C"/>
+                        <circle cx="480" cy="90" r="4" fill="#FF318C"/>
+                        <circle cx="600" cy="40" r="5" fill="#FF318C" stroke="#fff" stroke-width="2"/>
+                        <defs>
+                            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FF318C" stop-opacity="0.4"/>
+                                <stop offset="100%" stop-color="#FF318C" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- By Country -->
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <span class="chart-card-title">By country</span>
+                </div>
+                <div class="hbar-row">
+                    <span class="hbar-label">United Kingdom</span>
+                    <div class="hbar-track"><div class="hbar-fill primary" style="width: 100%;"></div></div>
+                    <span class="hbar-value">128</span>
+                </div>
+                <div class="hbar-row">
+                    <span class="hbar-label">Germany</span>
+                    <div class="hbar-track"><div class="hbar-fill secondary" style="width: 65%;"></div></div>
+                    <span class="hbar-value">84</span>
+                </div>
+                <div class="hbar-row">
+                    <span class="hbar-label">United States</span>
+                    <div class="hbar-track"><div class="hbar-fill secondary" style="width: 48%;"></div></div>
+                    <span class="hbar-value">62</span>
+                </div>
+                <div class="hbar-row">
+                    <span class="hbar-label">France</span>
+                    <div class="hbar-track"><div class="hbar-fill secondary" style="width: 32%;"></div></div>
+                    <span class="hbar-value">41</span>
+                </div>
+                <div class="hbar-row">
+                    <span class="hbar-label">India</span>
+                    <div class="hbar-track"><div class="hbar-fill primary" style="width: 29%;"></div></div>
+                    <span class="hbar-value">37</span>
+                </div>
+                <div class="hbar-row">
+                    <span class="hbar-label">Other</span>
+                    <div class="hbar-track"><div class="hbar-fill primary" style="width: 47%;"></div></div>
+                    <span class="hbar-value">60</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- By Job Title -->
+        <div class="chart-card-full">
+            <div class="chart-card-header">
+                <span class="chart-card-title">By job title</span>
+                <span class="chart-subtitle">top 12</span>
+            </div>
+            <div class="vbar-chart" id="vbar-chart">
+                <!-- Bars generated by JS -->
+            </div>
+            <div class="vbar-labels" id="vbar-labels">
+                <!-- Labels generated by JS -->
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+(function() {
+    // Toggle buttons
+    document.querySelectorAll('.chart-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.chart-toggle-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Vertical bar chart data
+    const jobData = [
+        { label: 'VP Ops', value: 45 },
+        { label: 'CTO', value: 62 },
+        { label: 'CIO', value: 38 },
+        { label: 'Director', value: 55 },
+        { label: 'Manager', value: 58 },
+        { label: 'Head', value: 65 },
+        { label: 'PM', value: 78, highlight: true },
+        { label: 'Eng Lead', value: 42 },
+        { label: 'CEO', value: 50 },
+        { label: 'Analyst', value: 48 },
+        { label: 'COO', value: 35 },
+        { label: 'Other', value: 30 },
+    ];
+
+    const maxVal = Math.max(...jobData.map(d => d.value));
+    const vbarChart = document.getElementById('vbar-chart');
+    const vbarLabels = document.getElementById('vbar-labels');
+
+    jobData.forEach(d => {
+        const col = document.createElement('div');
+        col.className = 'vbar-col';
+
+        const bar = document.createElement('div');
+        bar.className = 'vbar-bar ' + (d.highlight ? 'highlight' : 'default');
+        bar.style.height = (d.value / maxVal * 100) + '%';
+        bar.title = d.label + ': ' + d.value;
+        col.appendChild(bar);
+        vbarChart.appendChild(col);
+
+        const lbl = document.createElement('div');
+        lbl.className = 'vbar-label';
+        lbl.textContent = d.label;
+        vbarLabels.appendChild(lbl);
+    });
+})();
+</script>
+{% endblock %}

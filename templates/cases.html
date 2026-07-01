@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Case Studies | AI-Solutions{% endblock %}
+{% block meta_desc %}See how enterprises use AI-Solutions to cut onboarding time, reduce support tickets, and save millions. Real stories, real metrics.{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <p class="uppercase-label">Customer Stories</p>
+            <h2>Stories from our customers.</h2>
+            <p>Real companies. Real results. See how organisations across industries use our platform to transform operations.</p>
+        </div>
+
+        <div class="cases-layout">
+            <!-- Featured Case Study -->
+            <div class="featured-case">
+                <div class="featured-case-image" style="padding: 0; line-height: 0;">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" alt="Case Study Hero" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="featured-case-content">
+                    <div class="case-tags">
+                        <span class="tag tag-accent">Featured</span>
+                        <span class="tag">Finance</span>
+                    </div>
+                    <h3>How NorthBank cut onboarding from 9 days to 4 hours.</h3>
+                    <p>NorthBank deployed our AI onboarding assistant across 12 regional offices, replacing a 40-page PDF handbook with an interactive, personalised experience for every new hire.</p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <span class="metric-value">−96%</span>
+                            <span class="metric-label">time to onboard</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">+38%</span>
+                            <span class="metric-label">CSAT score</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">$2.1M</span>
+                            <span class="metric-label">saved / year</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case Study List -->
+            <div class="case-list">
+                <div class="case-list-item">
+                    <p class="uppercase-label">Retail · 4 min read</p>
+                    <h4>GlobalMart automates 80% of warehouse quality checks.</h4>
+                    <p class="text-muted">Computer vision models trained on product defect data reduced manual inspection time by 12 hours per shift.</p>
+                </div>
+                <div class="case-list-item">
+                    <p class="uppercase-label">Healthcare · 3 min read</p>
+                    <h4>MediCare reduces patient query response time by 70%.</h4>
+                    <p class="text-muted">NLP-powered triage bot handles routine questions, freeing up clinical staff for critical patient interactions.</p>
+                </div>
+                <div class="case-list-item">
+                    <p class="uppercase-label">E-Commerce · 5 min read</p>
+                    <h4>ShopFast increases conversion with AI-driven recommendations.</h4>
+                    <p class="text-muted">Personalised product suggestions powered by our ML engine lifted average order value by 23%.</p>
+                </div>
+                <div class="case-list-item">
+                    <p class="uppercase-label">FinTech · 4 min read</p>
+                    <h4>PaySecure cuts fraud detection false positives by 40%.</h4>
+                    <p class="text-muted">Custom ML pipeline trained on transaction patterns improved precision without increasing latency.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

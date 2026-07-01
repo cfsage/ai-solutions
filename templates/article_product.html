@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Building an AI Onboarding Assistant: Lessons Learned | AI-Solutions{% endblock %}
+{% block meta_desc %}Behind the scenes of how we built our flagship onboarding product — the architecture decisions, failures, and breakthroughs.{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 800px;">
+        <div style="margin-bottom: var(--space-2xl);">
+            <a href="{{ url_for('articles') }}" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-xl); transition: color var(--transition);">
+                <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Back to Blog
+            </a>
+            
+            <p class="uppercase-label fade-up">Product</p>
+            <h1 class="fade-up" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: var(--space-md); line-height: 1.1;">Building an AI Onboarding Assistant: Lessons Learned</h1>
+            
+            <div class="article-meta fade-up" style="margin-bottom: var(--space-xl); border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-lg); display: flex; align-items: center; gap: 1rem;">
+                <img src="https://i.pravatar.cc/150?img=12" alt="Author" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover;">
+                <div>
+                    <div style="color: var(--text-primary); font-weight: 700; font-size: 0.95rem;">Roshan Thapa</div>
+                    <div style="color: var(--text-muted); font-size: 0.85rem;">March 2026 · 8 min read</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-body fade-up" style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary);">
+            <p style="margin-bottom: 1.5rem; font-size: 1.25rem; color: var(--text-primary); font-weight: 500;">
+                When we set out to build our flagship AI Onboarding Assistant, we thought the hard part would be the machine learning. We were wrong. The hard part was the UX.
+            </p>
+
+            <p style="margin-bottom: 1.5rem;">
+                Employee onboarding is a high-stress, high-information-density environment. New hires are bombarded with documentation, compliance modules, and system access requests. They don't want to chat with an AI; they want answers.
+            </p>
+
+            <h3 style="margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text-primary);">The v1 Mistake: Over-conversational AI</h3>
+            <p style="margin-bottom: 1.5rem;">
+                Our first iteration tried to be a friendly buddy. It would greet users, ask how their day was going, and try to guide them through tasks conversationally. It was a disaster. Usage dropped off after day two.
+            </p>
+
+            <blockquote style="border-left: 4px solid var(--accent); padding-left: 1.5rem; margin: 2rem 0; font-style: italic; color: var(--text-primary); background: var(--accent-light); padding: 1.5rem; border-radius: 0 var(--radius) var(--radius) 0;">
+                "Users didn't want a friend; they wanted a command-line interface that understood natural language."
+            </blockquote>
+
+            <p style="margin-bottom: 1.5rem;">
+                We pivoted hard. We stripped out the conversational fluff and focused entirely on direct, actionable answers. If a user asked "How do I request a laptop?", the AI didn't say "I can help with that! Here is the link." It just said: "Submit a Jira ticket to the IT Helpdesk using [this template link]."
+            </p>
+            
+            <h3 style="margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text-primary);">Building for Trust</h3>
+            <p style="margin-bottom: 1.5rem;">
+                The other major lesson was about trust. LLMs hallucinate. When an AI confidently tells a new hire the wrong Wi-Fi password, trust is broken instantly.
+            </p>
+            
+            <p style="margin-bottom: 1.5rem;">
+                To combat this, we instituted a strict "Citation Required" policy in our architecture. The LLM is forced to output the source document ID alongside its answer, and the UI surfaces that source document link directly to the user. If the AI can't find a source document, it refuses to answer and escalates to a human manager.
+            </p>
+
+        </div>
+
+        <div class="article-footer" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
+            <div class="topic-list">
+                <span class="topic-tag" style="background: transparent; cursor: default;">Product</span>
+                <span class="topic-tag" style="background: transparent; cursor: default;">Case Studies</span>
+            </div>
+            
+            <button class="btn-secondary" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;">
+                <i data-lucide="share-2" style="width: 16px; height: 16px;"></i> Share
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}

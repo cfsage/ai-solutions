@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Facial Recognition: Ethics and Implementation | AI-Solutions{% endblock %}
+{% block meta_desc %}A deep dive into the ethical considerations and technical challenges of deploying facial recognition in public spaces.{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width: 800px;">
+        <div style="margin-bottom: var(--space-2xl);">
+            <a href="{{ url_for('articles') }}" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-xl); transition: color var(--transition);">
+                <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i> Back to Blog
+            </a>
+            
+            <p class="uppercase-label fade-up">Computer Vision</p>
+            <h1 class="fade-up" style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: var(--space-md); line-height: 1.1;">Facial Recognition: Ethics and Implementation</h1>
+            
+            <div class="article-meta fade-up" style="margin-bottom: var(--space-xl); border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-lg); display: flex; align-items: center; gap: 1rem;">
+                <img src="https://i.pravatar.cc/150?img=33" alt="Author" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover;">
+                <div>
+                    <div style="color: var(--text-primary); font-weight: 700; font-size: 0.95rem;">Janak Chaudhary</div>
+                    <div style="color: var(--text-muted); font-size: 0.85rem;">January 2026 · 9 min read</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-body fade-up" style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary);">
+            <p style="margin-bottom: 1.5rem; font-size: 1.25rem; color: var(--text-primary); font-weight: 500;">
+                Deploying facial recognition technology (FRT) in public or semi-public spaces is no longer a technical challenge—it is a deeply ethical one.
+            </p>
+
+            <p style="margin-bottom: 1.5rem;">
+                As the accuracy of CNNs for facial feature extraction approaches near-perfection, the onus is on engineering teams and product managers to build safeguards into the architecture itself, rather than treating privacy as an afterthought.
+            </p>
+            
+            <blockquote style="border-left: 4px solid var(--accent); padding-left: 1.5rem; margin: 2rem 0; font-style: italic; color: var(--text-primary); background: var(--accent-light); padding: 1.5rem; border-radius: 0 var(--radius) var(--radius) 0;">
+                "Privacy shouldn't be a policy written in a terms of service document; it should be written into the math of the algorithm."
+            </blockquote>
+
+            <h3 style="margin-top: 2.5rem; margin-bottom: 1rem; color: var(--text-primary);">Data Minimization Architectures</h3>
+            <p style="margin-bottom: 1.5rem;">
+                The most ethical way to deploy FRT is via strict data minimization. Modern systems can perform facial verification entirely on edge devices (like the cameras themselves) without ever sending a raw image to the cloud. The camera generates a mathematical vector representing the face, compares it to a local encrypted database, and immediately deletes the vector. No images are saved, ensuring complete anonymity for un-matched individuals.
+            </p>
+        </div>
+
+        <div class="article-footer" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
+            <div class="topic-list">
+                <span class="topic-tag" style="background: transparent; cursor: default;">Computer Vision</span>
+                <span class="topic-tag" style="background: transparent; cursor: default;">Engineering</span>
+            </div>
+            
+            <button class="btn-secondary" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;">
+                <i data-lucide="share-2" style="width: 16px; height: 16px;"></i> Share
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}

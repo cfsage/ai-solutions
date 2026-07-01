@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% block title %}Solutions | AI-Solutions{% endblock %}
+{% block meta_desc %}Explore AI-Solutions' platform: onboarding automation, support intelligence, knowledge management, analytics, and compliance tools.{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <p class="uppercase-label">AI · Solutions · 2026</p>
+            <h2>Pick a workflow.</h2>
+            <p>Every team has bottlenecks. Our platform tackles them one by one — from onboarding new hires to staying audit-ready.</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs-container">
+            <div class="tab-nav">
+                <button class="tab-btn active" data-tab="tab-onboarding">Onboarding</button>
+                <button class="tab-btn" data-tab="tab-support">Support</button>
+                <button class="tab-btn" data-tab="tab-knowledge">Knowledge</button>
+                <button class="tab-btn" data-tab="tab-analytics">Analytics</button>
+                <button class="tab-btn" data-tab="tab-compliance">Compliance</button>
+            </div>
+
+            <!-- Tab 1: Onboarding -->
+            <div class="tab-panel active" id="tab-onboarding">
+                <div class="tab-content-grid">
+                    <div class="tab-content-info">
+                        <h3>Cut onboarding from 9 days to 4 hours.</h3>
+                        <p>Our AI assistant walks every new hire through company policies, tool setup, and team introductions — automatically. No more 40-page PDF handbooks.</p>
+                        <ul class="feature-list">
+                            <li>Personalised onboarding flows per role</li>
+                            <li>Automatic IT provisioning triggers</li>
+                            <li>Progress tracking for managers</li>
+                            <li>Interactive Q&A with company knowledge base</li>
+                            <li>Multi-language support out of the box</li>
+                        </ul>
+                        <div class="btn-group" style="margin-top: 1.5rem;">
+                            <a href="{{ url_for('contact') }}" class="btn-primary">Book a demo</a>
+                            <a href="{{ url_for('cases') }}" class="btn-secondary btn-arrow">See case study</a>
+                        </div>
+                    </div>
+                    <div class="tab-content-visual" style="padding: 0; overflow: hidden; line-height: 0;">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Onboarding Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Support -->
+            <div class="tab-panel" id="tab-support">
+                <div class="tab-content-grid">
+                    <div class="tab-content-info">
+                        <h3>Resolve 70% of tickets before they reach a human.</h3>
+                        <p>Our NLP-powered support agent understands intent, routes complex queries, and learns from every interaction to get smarter over time.</p>
+                        <ul class="feature-list">
+                            <li>24/7 intelligent chatbot with human handoff</li>
+                            <li>Automatic ticket classification and routing</li>
+                            <li>Sentiment analysis for escalation triggers</li>
+                            <li>Knowledge base auto-suggestions</li>
+                            <li>Integration with Zendesk, Freshdesk, Intercom</li>
+                        </ul>
+                        <div class="btn-group" style="margin-top: 1.5rem;">
+                            <a href="{{ url_for('contact') }}" class="btn-primary">Book a demo</a>
+                            <a href="{{ url_for('cases') }}" class="btn-secondary btn-arrow">See case study</a>
+                        </div>
+                    </div>
+                    <div class="tab-content-visual" style="padding: 0; overflow: hidden; line-height: 0;">
+                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&q=80" alt="Support Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Knowledge -->
+            <div class="tab-panel" id="tab-knowledge">
+                <div class="tab-content-grid">
+                    <div class="tab-content-info">
+                        <h3>One search. Every answer.</h3>
+                        <p>Unify your docs, wikis, Slack threads, and PDFs into a single AI-powered knowledge graph. Your team finds answers in seconds, not hours.</p>
+                        <ul class="feature-list">
+                            <li>Semantic search across all data sources</li>
+                            <li>Auto-generated FAQ from existing documents</li>
+                            <li>Version-aware content suggestions</li>
+                            <li>Role-based access control</li>
+                            <li>Embeddable widget for internal portals</li>
+                        </ul>
+                        <div class="btn-group" style="margin-top: 1.5rem;">
+                            <a href="{{ url_for('contact') }}" class="btn-primary">Book a demo</a>
+                        </div>
+                    </div>
+                    <div class="tab-content-visual" style="padding: 0; overflow: hidden; line-height: 0;">
+                        <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=800&q=80" alt="Knowledge Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Analytics -->
+            <div class="tab-panel" id="tab-analytics">
+                <div class="tab-content-grid">
+                    <div class="tab-content-info">
+                        <h3>Dashboards that think, not just display.</h3>
+                        <p>Go beyond vanity metrics. Our AI analytics engine surfaces anomalies, predicts trends, and recommends actions — all in real time.</p>
+                        <ul class="feature-list">
+                            <li>Predictive forecasting with confidence intervals</li>
+                            <li>Anomaly detection and automated alerts</li>
+                            <li>Natural language query interface</li>
+                            <li>Custom report builder with drag-and-drop</li>
+                            <li>Data export to CSV, PDF, and API</li>
+                        </ul>
+                        <div class="btn-group" style="margin-top: 1.5rem;">
+                            <a href="{{ url_for('contact') }}" class="btn-primary">Book a demo</a>
+                        </div>
+                    </div>
+                    <div class="tab-content-visual" style="padding: 0; overflow: hidden; line-height: 0;">
+                        <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?w=800&q=80" alt="Analytics Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Compliance -->
+            <div class="tab-panel" id="tab-compliance">
+                <div class="tab-content-grid">
+                    <div class="tab-content-info">
+                        <h3>Stay audit-ready, always.</h3>
+                        <p>Automated compliance monitoring, policy enforcement, and audit trail generation — so your team never scrambles before a review.</p>
+                        <ul class="feature-list">
+                            <li>Continuous SOC 2 / ISO 27001 monitoring</li>
+                            <li>GDPR data mapping and consent tracking</li>
+                            <li>Automated evidence collection</li>
+                            <li>Policy violation alerts in real time</li>
+                            <li>One-click audit report generation</li>
+                        </ul>
+                        <div class="btn-group" style="margin-top: 1.5rem;">
+                            <a href="{{ url_for('contact') }}" class="btn-primary">Book a demo</a>
+                        </div>
+                    </div>
+                    <div class="tab-content-visual" style="padding: 0; overflow: hidden; line-height: 0;">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Compliance Dashboard" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

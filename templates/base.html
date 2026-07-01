@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI-Solutions{% endblock %}</title>
+    <meta name="description" content="{% block meta_desc %}AI-Solutions — Intelligent software solutions for digital workplaces. Machine learning, NLP, computer vision, and automation.{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="glass-nav">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                AI<span class="dot">·</span>Solutions
+            </a>
+            <button class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle Navigation">
+                <span class="hamburger"></span>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('solutions') }}">Solutions</a>
+                <a href="{{ url_for('cases') }}">Cases</a>
+                <a href="{{ url_for('feedback') }}">Testimonials</a>
+                <a href="{{ url_for('articles') }}">Blog</a>
+                <a href="{{ url_for('gallery') }}">Gallery</a>
+                <a href="{{ url_for('contact') }}" class="btn-nav">Book demo</a>
+                {% if session.get('admin_logged_in') %}
+                <a href="{{ url_for('admin_dashboard') }}" class="admin-link">Dashboard</a>
+                {% else %}
+                <a href="{{ url_for('admin_login') }}" class="admin-link">Admin</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>AI·Solutions</h3>
+                <p>Empowering digital workplaces with intelligent software solutions that drive efficiency and growth.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <a href="{{ url_for('solutions') }}">Solutions</a>
+                <a href="{{ url_for('cases') }}">Case Studies</a>
+                <a href="{{ url_for('feedback') }}">Testimonials</a>
+                <a href="{{ url_for('articles') }}">Blog</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="{{ url_for('gallery') }}">Events</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+                <a href="{{ url_for('admin_login') }}">Admin Portal</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI-Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Toggle Button -->
+    <button id="chatbot-toggle" class="chatbot-toggle" aria-label="Open AI Chatbot">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </button>
+
+    <!-- Chatbot Window -->
+    <div id="chatbot-window" class="chatbot-window hidden">
+        <div class="chatbot-header">
+            <h4>AI Assistant</h4>
+            <button id="chatbot-close" aria-label="Close Chat">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="bot-message">Hello! I'm the AI·Solutions assistant. How can I help you today?</div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chat-input" placeholder="Type a message...">
+            <button id="chat-send">Send</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

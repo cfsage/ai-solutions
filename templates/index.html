@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% block title %}AI-Solutions — Intelligent Software for Digital Workplaces{% endblock %}
+{% block meta_desc %}AI-Solutions builds cutting-edge AI software — machine learning, NLP, computer vision, and workflow automation — for digital workplaces.{% endblock %}
+
+{% block content %}
+<!-- Hero — editorial split: statement left, capability bento right -->
+<section class="hero">
+    <div class="hero-grid">
+        <div class="hero-content">
+            <div class="hero-label">For digital workplaces</div>
+            <h1>Intelligent software for the <em>digital&nbsp;workplace.</em></h1>
+            <p class="hero-subtitle">We build machine learning, language, and vision systems that streamline operations, automate the repetitive, and turn data into decisions — so your team spends its hours on the work that matters.</p>
+            <div class="hero-btns">
+                <a href="{{ url_for('contact') }}" class="btn-primary">Book a demo</a>
+                <a href="{{ url_for('solutions') }}" class="btn-arrow hero-textlink">See solutions</a>
+            </div>
+            <div class="hero-trust">
+                <span>SOC 2</span>
+                <span class="dot-sep"></span>
+                <span>GDPR</span>
+                <span class="dot-sep"></span>
+                <span>ISO 27001</span>
+            </div>
+        </div>
+
+        <div class="hero-bento">
+            <div class="bento-card bento-image">
+                <img src="{{ url_for('static', filename='images/hero_ai_workspace.png') }}" alt="AI-powered digital workspace with analytics dashboards and neural networks" loading="eager">
+            </div>
+            <a href="{{ url_for('solutions') }}" class="bento-card bento-feature">
+                <span class="bento-index">02</span>
+                <div class="bento-body">
+                    <h3>Natural Language Processing</h3>
+                    <p>Human-like understanding for support, search, and sentiment — built into the tools your team already uses.</p>
+                </div>
+                <span class="bento-icon"><i data-lucide="message-square"></i></span>
+            </a>
+            <a href="{{ url_for('solutions') }}" class="bento-card">
+                <span class="bento-index">01</span>
+                <div class="bento-body">
+                    <h3>Machine Learning</h3>
+                    <p>Predictive models that scale with your operations.</p>
+                </div>
+            </a>
+            <a href="{{ url_for('solutions') }}" class="bento-card">
+                <span class="bento-index">03</span>
+                <div class="bento-body">
+                    <h3>Computer Vision</h3>
+                    <p>Insight from images and video, automatically.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Client strip — infinite marquee with polished treatment -->
+<section class="clients">
+    <p class="clients-label">Trusted by teams at</p>
+    <div class="clients-marquee-wrap">
+        <div class="clients-marquee">
+            <ul class="clients-list">
+                <li><img src="{{ url_for('static', filename='images/brands/esewa.svg') }}" alt="eSewa" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/khalti.svg') }}" alt="Khalti" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/ncell.svg') }}" alt="Ncell" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/daraz.svg') }}" alt="Daraz" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/pathao.svg') }}" alt="Pathao" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/fonepay.svg') }}" alt="Fonepay" loading="lazy"></li>
+            </ul>
+            <!-- Duplicate for seamless loop -->
+            <ul class="clients-list" aria-hidden="true">
+                <li><img src="{{ url_for('static', filename='images/brands/esewa.svg') }}" alt="" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/khalti.svg') }}" alt="" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/ncell.svg') }}" alt="" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/daraz.svg') }}" alt="" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/pathao.svg') }}" alt="" loading="lazy"></li>
+                <li><img src="{{ url_for('static', filename='images/brands/fonepay.svg') }}" alt="" loading="lazy"></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Capabilities — editorial numbered grid -->
+<section class="services-section">
+    <div class="services-inner">
+        <header class="services-head">
+            <p class="eyebrow">Capabilities</p>
+            <h2>Six ways we put AI to work<br>inside the working day.</h2>
+        </header>
+
+        <div class="services-grid">
+            <article class="service-card">
+                <span class="service-index">01</span>
+                <h3>Machine Learning</h3>
+                <p>Predictive analytics and intelligent models that optimise your workflows and scale your operations effortlessly.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-index">02</span>
+                <h3>Natural Language Processing</h3>
+                <p>Enhance customer interactions with human-like understanding, chatbots, and advanced sentiment analysis.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-index">03</span>
+                <h3>Computer Vision</h3>
+                <p>Extract meaningful insights from images and video to automate quality control and visual data tasks.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-index">04</span>
+                <h3>Workflow Automation</h3>
+                <p>Reduce manual tasks by 80% with smart automation that learns from your team's repetitive processes.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-index">05</span>
+                <h3>Data Analytics</h3>
+                <p>Turn raw data into actionable insights with AI-driven dashboards, real-time reporting, and predictive forecasting.</p>
+            </article>
+            <article class="service-card">
+                <span class="service-index">06</span>
+                <h3>Compliance &amp; Security</h3>
+                <p>Stay audit-ready with automated compliance monitoring and AI-powered threat detection across your stack.</p>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

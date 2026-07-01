@@ -1,0 +1,56 @@
+Initial Client Meeting
+Tutorial Preparation (Academic)
+What degree are you studying at University of Sunderland?
+BSc (Hons) Computer Systems Engineering
+Which scenario have you chosen?
+A Computer Systems Engineering scenario involving the development of a website for AI Solutions that showcases software solutions, customer feedback, a Contact Us form, a password-protected admin area, and an AI chatbot within the website.
+How do you feel that this scenario matches your current skillset?
+The scenario aligns well with my skillset. I have prior experience with web development (HTML, CSS, JavaScript) and backend development Python and SQLite, which are directly applicable to building the AI-Solutions website and admin area. The requirement to design a structured, database-driven system with a secure admin login reflects concepts I have studied in systems engineering.
+Are there any areas of your skillset that you aim to improve through completion of this project?
+I aim to strengthen my skills in professional software documentation specifically writing formal requirements specifications and testing reports. I also intend to improve my ability to structure a full development lifecycle (requirements → design → implementation → evaluation) in a rigorous, client-facing context.
+What technologies/frameworks/programming languages do you intend to use to complete this project and how experienced are you with them?
+I intend to use HTML5, CSS3, and JavaScript for the frontend, and Python and SQLite for the backend (server-side form handling, admin login, and data storage). I am fairly confident with all of these technologies, having used them in previous academic and personal projects.
+Are there any parts of this project or module that you think you will find particularly exciting/interesting/fun?
+I am most looking forward to building the website itself particularly the admin dashboard that retrieves and displays customer inquiry data from the database. I find backend logic and database integration genuinely engaging, and this project gives me the opportunity to build something that closely mirrors a real-world client solution.
+Are there any parts of this project or module that you are particularly worried about or feel that you are weak in?
+I feel confident across all aspects of this project. If anything, I will pay particular attention to ensuring the portfolio report sections (such as the Methodology and Critical Reflection) are written with sufficient depth and critical analysis, as these sections require more than just technical description.
+Tutorial Preparation (Client)
+Do you have any questions for the Client?
+Yes, below are the questions that I would ask to the client.
+Does the website need to conform to any specific branding guidelines (colour scheme, logo, typography)?
+How many sections/pages should the website have as a minimum for the prototype?
+For the 'highlights of past solutions' section should these be text-based case studies, or simple cards with images and brief descriptions?
+For the customer feedback/ratings section is a simple static display of testimonials sufficient, or should customers be able to submit ratings dynamically?
+What data should the admin area display just a total count of inquiries, or a table listing each individual submission with their details?
+Should the Contact Us form data be stored in a database, or is a flat-file (e.g. CSV/text log) acceptable for the prototype?
+Is there a preference for the number of gallery images or articles in the prototype, or is a representative sample sufficient?
+What constitutes 'upcoming events' should this be a static section, or should the admin be able to add/manage events?
+Preliminary Ideas/Designs/Solutions
+Proposed Technology Stack:
+Frontend: HTML, CSS (Flexbox/Grid layout), JavaScript for interactivity.
+Backend: Python for the backend and SQLite for auth/session.
+Proposed Page Structure:
+Home | Solutions | Case Studies | Feedback & Ratings | Articles | Gallery & Events | Contact Us | Admin Login
+Admin Area: Password-protected login page leading to a dashboard displaying the number and details of Contact Us form submissions stored in the MySQL database.
+Tutorial (Client)
+Client Meeting Notes
+Date: April 28th 2026
+Time: 8:00 AM
+Location: The London College 
+Room No: 406
+Meeting Format: ☐ In-person ☐ Online (Teams/Zoom)
+Attendees: Student: Biplove Yadav | Client: Binod Prasad Rimal 
+Discussion: 
+Website purpose: showcase AI Solutions services and content
+Agreed on clean design with simple placeholder branding
+Key pages confirmed (including Admin Login)
+Prototype will use sample content only
+Contact form data stored in database
+Admin area: secure + view enquiries (count & table)
+Feedback and Gallery sections will be static
+Technology stack approved (HTML, CSS, JS, Python, SQLite)
+Next meeting: review designs and progress
+Next Client Meeting: 19th May 2026
+Tutor Signature:
+Date:
+April 28th 2026

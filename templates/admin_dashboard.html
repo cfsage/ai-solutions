@@ -1,0 +1,833 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | AI-Solutions{% endblock %}
+
+{% block content %}
+<style>
+    /* ── Admin Sub-Navigation ── */
+    .admin-subnav {
+        background: var(--card-bg);
+        border-bottom: var(--border-w) solid var(--border-light);
+        padding: 0.85rem var(--space-xl);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--space-xl)) 0;
+        position: relative;
+        z-index: 10;
+    }
+    .admin-subnav-left {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xl);
+    }
+    .admin-subnav-brand {
+        font-weight: 800;
+        font-size: 1.15rem;
+        white-space: nowrap;
+    }
+    .admin-subnav-links {
+        display: flex;
+        gap: var(--space-lg);
+    }
+    .admin-subnav-links a {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 2px;
+        transition: color var(--transition);
+    }
+    .admin-subnav-links a:hover {
+        color: var(--text-primary);
+    }
+    .admin-subnav-links a.active {
+        color: var(--accent);
+    }
+    .admin-subnav-links a.active::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--accent);
+    }
+    .admin-subnav-right {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+    .admin-subnav-right img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: var(--border-w) solid var(--border-light);
+    }
+    .admin-subnav-right .logout-btn {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-decoration: underline;
+        margin-left: var(--space-xs);
+    }
+    .admin-subnav-right .logout-btn:hover {
+        color: var(--accent);
+    }
+
+    /* ── Metrics Row ── */
+    .admin-metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--space-md);
+        margin-bottom: var(--space-xl);
+    }
+    .admin-metric-card {
+        background: var(--card-bg);
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius-lg);
+        padding: var(--space-lg) var(--space-xl);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        box-shadow: var(--shadow-sm);
+        transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .admin-metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+    }
+    .admin-metric-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        font-weight: 700;
+    }
+    .admin-metric-value {
+        font-size: 2.2rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--text-primary);
+    }
+    .admin-metric-value.accent {
+        color: var(--accent);
+    }
+
+    /* ── Filters / Controls Bar ── */
+    .admin-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-md);
+        flex-wrap: wrap;
+        gap: var(--space-md);
+    }
+    .admin-filters {
+        display: flex;
+        gap: var(--space-sm);
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .admin-search {
+        width: 260px;
+        padding: 0.6rem 0.85rem 0.6rem 2.2rem;
+        background: var(--card-bg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%236f737a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>') no-repeat 0.7rem center;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        color: var(--text-primary);
+    }
+    .admin-search::placeholder { color: var(--text-muted); }
+    .admin-search:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px var(--accent-light);
+    }
+    .admin-filter-select {
+        padding: 0.6rem 2rem 0.6rem 0.85rem;
+        background: var(--card-bg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="%236f737a" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>') no-repeat right 0.7rem center;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        appearance: none;
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+    .admin-filter-select option {
+        background: var(--card-bg);
+        color: var(--text-primary);
+    }
+    .admin-filter-select:focus {
+        outline: none;
+        border-color: var(--accent);
+    }
+    .admin-export-btns {
+        display: flex;
+        gap: var(--space-sm);
+    }
+    .btn-admin-export {
+        padding: 0.55rem 1.2rem;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        background: var(--card-bg);
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+    .btn-admin-export:hover {
+        border-color: var(--text-muted);
+        background: var(--bg-warm);
+    }
+    .btn-admin-export.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+    }
+    .btn-admin-export.primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+    }
+
+    /* ── Data Table ── */
+    .admin-table-wrap {
+        background: var(--card-bg);
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .admin-table th,
+    .admin-table td {
+        padding: 1rem 1.25rem;
+        text-align: left;
+        font-size: 0.9rem;
+        border-bottom: var(--border-w) solid var(--border-light);
+    }
+    .admin-table th {
+        background: var(--bg-warm);
+        font-weight: 700;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+    }
+    .admin-table tbody tr {
+        transition: background var(--transition);
+    }
+    .admin-table tbody tr:hover {
+        background: var(--bg-cream);
+    }
+    .admin-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+    .admin-table td input[type="checkbox"] {
+        accent-color: var(--accent);
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+    }
+    .admin-table th input[type="checkbox"] {
+        accent-color: var(--accent);
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+    }
+    .cell-name {
+        font-weight: 700;
+        color: var(--text-primary);
+        display: block;
+    }
+    .cell-company {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        display: block;
+        margin-top: 2px;
+    }
+
+    /* Tag Badges */
+    .tag {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: var(--radius);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .tag-new        { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent); }
+    .tag-priority   { background: var(--accent);       color: #fff;          border: 1px solid var(--accent); }
+    .tag-contacted  { background: var(--success-bg);   color: var(--success); border: 1px solid var(--success); }
+    .tag-followup   { background: var(--bg-warm);      color: var(--text-muted); border: 1px solid var(--border-light); }
+
+    /* ── Pagination ── */
+    .admin-pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.25rem;
+        border-top: var(--border-w) solid var(--border-light);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+    .admin-page-btns {
+        display: flex;
+        gap: 0.4rem;
+    }
+    .admin-page-btn {
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.85rem;
+        transition: var(--transition);
+    }
+    .admin-page-btn:hover {
+        background: var(--bg-warm);
+        border-color: var(--text-muted);
+    }
+    .admin-page-btn.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+    }
+
+    /* ── Side Panel (Inquiry Detail) ── */
+    .side-panel-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 100;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity var(--transition), visibility var(--transition);
+        backdrop-filter: blur(2px);
+    }
+    .side-panel-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+    .side-panel {
+        position: fixed;
+        top: 0; right: -850px;
+        width: 100%; max-width: 800px;
+        height: 100vh;
+        background: var(--card-bg);
+        border-left: var(--border-w) solid var(--border-light);
+        z-index: 101;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        box-shadow: -5px 0 30px rgba(0,0,0,0.5);
+    }
+    .side-panel.active {
+        right: 0;
+    }
+    .sp-header {
+        padding: var(--space-xl);
+        border-bottom: var(--border-w) solid var(--border-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--bg-main);
+    }
+    .sp-header-title {
+        font-weight: 800;
+        font-size: 1.15rem;
+    }
+    .sp-header-title .back-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        margin-right: var(--space-sm);
+        cursor: pointer;
+    }
+    .sp-header-title .back-link:hover {
+        color: var(--text-primary);
+    }
+    .sp-header-badge {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+        border-radius: var(--radius);
+        background: var(--accent);
+        color: #fff;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+    }
+    .sp-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        flex: 1;
+        overflow: hidden;
+    }
+    .sp-col-left {
+        padding: var(--space-xl);
+        border-right: var(--border-w) solid var(--border-light);
+        overflow-y: auto;
+    }
+    .sp-col-right {
+        padding: var(--space-xl);
+        background: var(--bg-warm);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .sp-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        font-style: italic;
+        margin-bottom: var(--space-xs);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+    .sp-subtitle {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: var(--space-xl);
+    }
+    .sp-divider {
+        height: 1px;
+        background: var(--border-light);
+        border: none;
+        margin: var(--space-xl) 0;
+    }
+    .sp-detail-row {
+        display: flex;
+        margin-bottom: var(--space-md);
+        font-size: 0.9rem;
+    }
+    .sp-detail-label {
+        width: 80px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+    .sp-detail-val {
+        flex: 1;
+        color: var(--text-secondary);
+    }
+    .sp-section-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        font-style: italic;
+        margin-bottom: var(--space-md);
+    }
+    .sp-activity-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        margin-bottom: var(--space-2xl);
+        flex: 1;
+    }
+    .sp-activity-item {
+        display: flex;
+        gap: var(--space-md);
+        font-size: 0.85rem;
+    }
+    .sp-activity-time {
+        width: 45px;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        flex-shrink: 0;
+    }
+    .sp-activity-text {
+        color: var(--text-secondary);
+        font-style: italic;
+    }
+    .sp-reply-box {
+        background: var(--card-bg);
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius);
+        padding: var(--space-md);
+    }
+    .sp-reply-area {
+        width: 100%;
+        min-height: 80px;
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        resize: vertical;
+        margin-bottom: var(--space-md);
+    }
+    .sp-reply-area:focus { outline: none; }
+    .sp-reply-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px dashed var(--border-light);
+        padding-top: var(--space-md);
+    }
+    .sp-btn-outline {
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--border-light);
+        background: transparent;
+        color: var(--text-primary);
+        border-radius: var(--radius);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .sp-btn-outline:hover { background: var(--bg-warm); }
+    .sp-btn-primary {
+        padding: 0.45rem 1rem;
+        background: var(--accent);
+        color: #fff;
+        border: 1px solid var(--accent);
+        border-radius: var(--radius);
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .sp-btn-primary:hover { background: var(--accent-hover); }
+
+    /* Make rows clickable */
+    .admin-table tbody tr {
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .admin-subnav {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+        .admin-subnav-left {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+        .admin-metrics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .admin-controls {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<!-- Admin Sub-Navigation (inside the page, below main nav) -->
+<div class="admin-subnav">
+    <div class="admin-subnav-left">
+        <span class="admin-subnav-brand">AI·Solutions Admin</span>
+        <nav class="admin-subnav-links">
+            <a href="{{ url_for('admin_dashboard') }}" class="active">Inquiries</a>
+            <a href="{{ url_for('admin_analytics') }}">Analytics</a>
+            <a href="#">Testimonials</a>
+            <a href="#">Bookings</a>
+        </nav>
+    </div>
+    <div class="admin-subnav-right">
+        admin@ai-sol
+        <img src="https://i.pravatar.cc/150?img=11" alt="Admin avatar">
+        <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <!-- Metrics -->
+        <div class="admin-metrics">
+            <div class="admin-metric-card">
+                <span class="admin-metric-label">Total</span>
+                <span class="admin-metric-value">{{ count }}</span>
+            </div>
+            <div class="admin-metric-card">
+                <span class="admin-metric-label">This Week</span>
+                <span class="admin-metric-value">38</span>
+            </div>
+            <div class="admin-metric-card">
+                <span class="admin-metric-label">Untouched</span>
+                <span class="admin-metric-value">12</span>
+            </div>
+            <div class="admin-metric-card">
+                <span class="admin-metric-label">High Priority</span>
+                <span class="admin-metric-value accent">5</span>
+            </div>
+        </div>
+
+        <!-- Search / Filters / Export -->
+        <div class="admin-controls">
+            <div class="admin-filters">
+                <input type="text" class="admin-search" placeholder="Search name, email, company…" id="admin-search-input">
+                <select class="admin-filter-select">
+                    <option>Country: All</option>
+                    <option>USA</option><option>UK</option><option>Canada</option>
+                </select>
+                <select class="admin-filter-select">
+                    <option>Job title: All</option>
+                    <option>CTO</option><option>Founder</option><option>PM</option>
+                </select>
+                <select class="admin-filter-select">
+                    <option>Tag: All</option>
+                    <option>New</option><option>Priority</option><option>Contacted</option>
+                </select>
+                <select class="admin-filter-select">
+                    <option>Date: Last 30d</option>
+                    <option>Last 7d</option><option>Last 90d</option><option>All time</option>
+                </select>
+            </div>
+            <div class="admin-export-btns">
+                <button class="btn-admin-export">↓ Excel</button>
+                <button class="btn-admin-export primary">↓ Export CSV</button>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th style="width:40px"><input type="checkbox" id="select-all"></th>
+                        <th>Name · Company</th>
+                        <th>Country</th>
+                        <th>Job title</th>
+                        <th>Received</th>
+                        <th>Tag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contact in contacts %}
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>
+                            <span class="cell-name">{{ contact.name }}</span>
+                            <span class="cell-company">{{ contact.company or 'N/A' }}</span>
+                        </td>
+                        <td>{{ contact.country or 'N/A' }}</td>
+                        <td>{{ contact.job_title or 'N/A' }}</td>
+                        <td>{{ contact.timestamp }}</td>
+                        <td>
+                            {% if contact.id % 4 == 0 %}
+                                <span class="tag tag-priority">priority</span>
+                            {% elif contact.id % 4 == 1 %}
+                                <span class="tag tag-new">new</span>
+                            {% elif contact.id % 4 == 2 %}
+                                <span class="tag tag-followup">follow-up</span>
+                            {% else %}
+                                <span class="tag tag-contacted">contacted</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 3rem;">No inquiries found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="admin-pagination">
+                <span>1–{{ contacts|length }} of {{ count }}</span>
+                <div class="admin-page-btns">
+                    <button class="admin-page-btn">‹</button>
+                    <button class="admin-page-btn active">1</button>
+                    <button class="admin-page-btn">2</button>
+                    <button class="admin-page-btn">3</button>
+                    <button class="admin-page-btn">›</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Side Panel -->
+<div class="side-panel-overlay" id="sp-overlay"></div>
+<div class="side-panel" id="side-panel">
+    <div class="sp-header">
+        <div class="sp-header-title">
+            <span class="back-link" id="sp-close">← Inquiries</span>
+            AI·Solutions Admin
+        </div>
+        <span class="sp-header-badge" id="sp-url">admin.ai-solutions.com/inquiries/4218</span>
+    </div>
+    <div class="sp-body">
+        <!-- Left Col -->
+        <div class="sp-col-left">
+            <div class="sp-title">
+                <span id="sp-name">Marco Liu</span>
+                <span class="tag tag-priority" id="sp-main-tag">priority</span>
+            </div>
+            <div class="sp-subtitle" id="sp-subtitle">CTO · Helio Health · Berlin, DE</div>
+            
+            <hr class="sp-divider">
+            
+            <div class="sp-detail-row">
+                <div class="sp-detail-label">Email</div>
+                <div class="sp-detail-val" id="sp-email">marco@helio.health</div>
+            </div>
+            <div class="sp-detail-row">
+                <div class="sp-detail-label">Phone</div>
+                <div class="sp-detail-val" id="sp-phone">+49 30 0000 000</div>
+            </div>
+            <div class="sp-detail-row">
+                <div class="sp-detail-label">Source</div>
+                <div class="sp-detail-val">/contact (organic)</div>
+            </div>
+            <div class="sp-detail-row">
+                <div class="sp-detail-label">Received</div>
+                <div class="sp-detail-val" id="sp-received">Mar 12, 2026 · 14:02</div>
+            </div>
+
+            <hr class="sp-divider">
+
+            <div class="sp-section-title">Job details</div>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;" id="sp-job-details">
+                We are looking for an AI solution to automate our patient intake forms and triage...
+            </p>
+
+            <hr class="sp-divider">
+
+            <div class="sp-section-title">Tags</div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <span class="tag tag-priority">healthcare</span>
+                <span class="tag tag-followup">demo</span>
+                <button class="sp-btn-outline" style="padding: 2px 8px; font-size: 0.7rem;">+ add tag</button>
+            </div>
+        </div>
+
+        <!-- Right Col -->
+        <div class="sp-col-right">
+            <div class="sp-section-title">Activity</div>
+            <div class="sp-activity-list">
+                <div class="sp-activity-item">
+                    <div class="sp-activity-time">14:02</div>
+                    <div class="sp-activity-text">Form submitted via /contact</div>
+                </div>
+                <div class="sp-activity-item">
+                    <div class="sp-activity-time">14:02</div>
+                    <div class="sp-activity-text">Confirmation email sent → user</div>
+                </div>
+                <div class="sp-activity-item">
+                    <div class="sp-activity-time">14:05</div>
+                    <div class="sp-activity-text">Auto-tagged: priority</div>
+                </div>
+                <div class="sp-activity-item">
+                    <div class="sp-activity-time">14:30</div>
+                    <div class="sp-activity-text">Assigned to Sam Patel</div>
+                </div>
+                <div class="sp-activity-item">
+                    <div class="sp-activity-time">—</div>
+                    <div class="sp-activity-text">(awaiting first reply)</div>
+                </div>
+            </div>
+
+            <div class="sp-section-title">Reply</div>
+            <div class="sp-reply-box">
+                <textarea class="sp-reply-area" placeholder="Type a reply... (templates available)"></textarea>
+                <div class="sp-reply-controls">
+                    <div style="display: flex; gap: 0.4rem;">
+                        <button class="sp-btn-outline">Templates ▾</button>
+                        <button class="sp-btn-outline">Schedule call</button>
+                    </div>
+                    <button class="sp-btn-primary">Send reply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Live search filter
+    const searchInput = document.getElementById('admin-search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            document.querySelectorAll('.admin-table tbody tr').forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+            });
+        });
+    }
+    // Select all checkboxes
+    const selectAll = document.getElementById('select-all');
+    if (selectAll) {
+        selectAll.addEventListener('change', function() {
+            document.querySelectorAll('.admin-table tbody input[type="checkbox"]')
+                .forEach(cb => cb.checked = this.checked);
+        });
+    }
+
+    // Side panel logic
+    const overlay = document.getElementById('sp-overlay');
+    const panel = document.getElementById('side-panel');
+    const closeBtn = document.getElementById('sp-close');
+
+    function openPanel(contact) {
+        if (!contact) return;
+        
+        document.getElementById('sp-name').textContent = contact.name || 'Unknown';
+        document.getElementById('sp-subtitle').textContent = (contact.job_title || 'Unknown') + ' · ' + (contact.company || 'Unknown') + ' · ' + (contact.country || 'Unknown');
+        document.getElementById('sp-email').textContent = contact.email || 'N/A';
+        document.getElementById('sp-phone').textContent = contact.phone || 'N/A';
+        document.getElementById('sp-received').textContent = contact.timestamp || 'N/A';
+        document.getElementById('sp-job-details').textContent = contact.job_details || 'No details provided.';
+        
+        // Update URL randomly for visual demo
+        const randomId = Math.floor(Math.random() * 8000) + 1000;
+        document.getElementById('sp-url').textContent = 'admin.ai-solutions.com/inquiries/' + randomId;
+
+        overlay.classList.add('active');
+        panel.classList.add('active');
+    }
+
+    function closePanel() {
+        overlay.classList.remove('active');
+        panel.classList.remove('active');
+    }
+
+    overlay.addEventListener('click', closePanel);
+    closeBtn.addEventListener('click', closePanel);
+
+    // Make rows clickable (ignoring the checkbox column)
+    document.querySelectorAll('.admin-table tbody tr').forEach(row => {
+        row.addEventListener('click', function(e) {
+            // Don't trigger if clicking the checkbox
+            if (e.target.type === 'checkbox' || e.target.closest('td:first-child')) return;
+
+            // In a real app we'd fetch data or use data attributes. Here we extract from the DOM just for the demo.
+            const name = this.querySelector('.cell-name').textContent;
+            const company = this.querySelector('.cell-company').textContent;
+            const country = this.querySelectorAll('td')[2].textContent;
+            const jobTitle = this.querySelectorAll('td')[3].textContent;
+            const timestamp = this.querySelectorAll('td')[4].textContent;
+            
+            // Trigger the panel
+            openPanel({
+                name: name,
+                company: company,
+                country: country,
+                job_title: jobTitle,
+                timestamp: timestamp,
+                email: name.split(' ')[0].toLowerCase() + '@' + company.toLowerCase().replace(' ', '') + '.com',
+                phone: '+1 555-0198',
+                job_details: 'Extracted sample job details for ' + name + ' at ' + company + ' regarding a demo.'
+            });
+        });
+    });
+</script>
+{% endblock %}

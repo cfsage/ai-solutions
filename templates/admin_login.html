@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login | AI-Solutions{% endblock %}
+
+{% block content %}
+<style>
+    .admin-login-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 70vh;
+        gap: 0;
+        border: var(--border-w) solid var(--border-light);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--card-bg);
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .admin-login-brand {
+        background: var(--bg-warm);
+        padding: var(--space-2xl);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-right: var(--border-w) solid var(--border-light);
+    }
+
+    .admin-login-brand h2 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: var(--space-sm);
+    }
+
+    .admin-login-brand .brand-bar {
+        width: 100%;
+        height: 4px;
+        background: var(--accent-gradient);
+        border-radius: 2px;
+        margin-bottom: var(--space-2xl);
+    }
+
+    .brand-feature {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-md);
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+    }
+
+    .brand-feature-icon {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+    }
+
+    .admin-login-form-panel {
+        padding: var(--space-2xl);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .admin-login-form-panel h3 {
+        font-size: 1.6rem;
+        font-style: italic;
+        font-weight: 800;
+        margin-bottom: var(--space-xl);
+    }
+
+    .login-extras {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-lg);
+        font-size: 0.85rem;
+    }
+
+    .login-extras label {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        color: var(--text-secondary);
+        cursor: pointer;
+    }
+
+    .login-extras a {
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    .login-sso {
+        text-align: center;
+        margin-top: var(--space-lg);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .login-sso a {
+        color: var(--text-secondary);
+        font-weight: 600;
+        margin: 0 0.3rem;
+    }
+
+    @media (max-width: 768px) {
+        .admin-login-split {
+            grid-template-columns: 1fr;
+        }
+        .admin-login-brand {
+            border-right: none;
+            border-bottom: var(--border-w) solid var(--border-light);
+            padding: var(--space-xl);
+        }
+    }
+</style>
+
+<section class="section">
+    <div class="container">
+        <div class="admin-login-split">
+            <!-- Left: Branding Panel -->
+            <div class="admin-login-brand">
+                <h2>AI·Solutions Admin</h2>
+                <div class="brand-bar"></div>
+            </div>
+            <!-- Right: Sign In Form -->
+            <div class="admin-login-form-panel">
+                <h3>Sign in</h3>
+                <form action="{{ url_for('admin_login') }}" method="POST">
+                    <div class="form-group">
+                        <label for="username">Email</label>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="you@ai-solutions.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <div class="login-extras">
+                        <label><input type="checkbox"> Stay signed in</label>
+                        <a href="#">Forgot?</a>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">Sign in</button>
+                </form>
+                <div class="login-sso">
+                    or use <a href="#">SSO</a> · <a href="#">Okta</a> · <a href="#">Google</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

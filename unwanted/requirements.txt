@@ -1,0 +1,54 @@
+CET333 Product Development 
+Requirements Specification Document
+Name:
+Biplove Yadav
+Programme:
+BSc (Hons) Computer Systems Engineering
+Overview
+This project involves the development of a prototype website for AI-Solutions, a company that offers software-based services and solutions. The primary purpose of the website is to showcase the company's portfolio of software solutions, provide customer-facing informational content, and facilitate contact and engagement between the business and its clients. The system will also incorporate a secure, password-protected administrative backend to allow authorised staff to manage and review customer inquiries submitted through the website.
+Product to be delivered to client
+The final deliverable will be a fully functional, database-driven prototype website. The frontend will be constructed using HTML, CSS, and JavaScript to deliver a clean, responsive, and professional user interface. The backend will be powered by Python, with a SQLite database used to handle Contact Us form data storage and admin authentication. The prototype will be developed and demonstrated using local development environment. The deliverable will include both all public-facing informational pages and a fully operational secure admin dashboard and ai chatbot.
+Client Requirements
+Design & Branding: A clean website design utilizing simple, placeholder branding. 
+Core Pages: The site structure must include Home, Solutions, Case Studies, Feedback & Ratings, Articles, Gallery & Events, Contact Us, and Admin Login. 
+Static Content: The customer feedback/ratings and gallery/events sections will be displayed as static components. 
+Data Storage: A functional Contact Us form that securely stores user submission data into an SQLite database. 
+Chatbot Integration: An AI chatbot integrated directly into the website for user interaction. 
+Admin Area (Backend): A password-protected login system for administrators. 
+Admin Dashboard: The secure dashboard must display the total count of customer inquiries and a comprehensive table detailing each individual submission.
+Functional Requirements
+ FR-01 The system shall display all core pages: Home, Solutions, Case Studies, Feedback & Ratings, Articles, Gallery & Events, Contact Us, and Admin Login. 
+ FR-02 The Contact Us form shall collect name, email address, phone number, company name, country, job title, and job details, validate all fields, and store submissions in SQLite via Python.
+ FR-03 The admin login shall authenticate credentials against hashed passwords in the SQLite database using Werkzeug. 
+ FR-04 Flask sessions shall restrict admin dashboard access to authenticated users only, redirecting others to login. 
+ FR-05 The admin dashboard shall display the total submission count and a full table of all entries with name, email, message, and timestamp. 
+ FR-06 The system shall provide an admin logout route that clears the session and redirects to the login page. 
+FR-07 The AI chatbot shall be integrated directly into the website for user integration.
+Non-Functional Requirements
+NFR-01 The website shall maintain a consistent, professional design across all pages. 
+NFR-02 Admin passwords shall never be stored in plain text Werkzeug hashing is mandatory. 
+NFR-03 The SQLite database shall be initialized automatically via a Python script on first run. 
+NFR-04 The system shall run fully locally using Flask's built-in development server. 
+NFR-05 All Python code shall be well-commented and maintainable. 
+Constraints
+Development is strictly capped at a 12-week timeframe and 200 total person-hours.
+As a single-developer project, concurrent task execution is impossible, requiring aggressive scope prioritization.
+To ensure the prototype is delivered on time, the SQLite database will be populated with fake "dummy" content for the demonstration.
+The embedded AI chatbot will operate under prototype-level constraints, restricted either by API rate limits or the computational bounds of the local testing environment.
+Resources
+Development Stack: Frontend HTML5, CSS3, vanilla JavaScript. Backend Python 3, Flask, SQLite (sqlite3 module), Werkzeug.
+Hardware: Acer Predator Helios Neo 16 — Intel Core i9-14900HX, 32GB RAM, 2TB SSD, NVIDIA RTX 4060, Windows 11 Pro.
+Stakeholders:
+Developer: Biplove Yadav
+Client: Binod Prasad Rimal 
+Regular client review meetings will be held throughout development to validate the prototype against agreed requirements.
+Evaluation
+Evaluation will be both formative (via iterative client review meetings throughout development) and summative (a final demonstration of the completed prototype to the client). The evaluation will confirm that all functional requirements including form data storage, admin authentication, session security, dashboard accuracy, and overall design quality have been fully and correctly implemented as agreed.
+Client Sign-off
+Mr. Binod Prasad Rimal
+Signature:
+Date:
+Developer Sign-off
+Mr. Biplove Yadav
+Signature:
+Date:

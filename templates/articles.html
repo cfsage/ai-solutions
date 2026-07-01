@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block title %}Blog | AI-Solutions{% endblock %}
+{% block meta_desc %}Read the latest from AI-Solutions: insights on machine learning, NLP, automation, and building AI for the enterprise.{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <p class="uppercase-label">Blog</p>
+            <h2>Latest from the team.</h2>
+            <p>Insights, guides, and deep dives on AI, machine learning, and building software that works.</p>
+        </div>
+
+        <div class="blog-layout">
+            <!-- Article List (Main Column) -->
+            <div class="article-list">
+                <a href="{{ url_for('article_nlp') }}" class="article-card-link" data-category="NLP">
+                    <article class="article-card">
+                        <p class="uppercase-label">Natural Language Processing</p>
+                        <h3>The Future of NLP in Customer Service</h3>
+                        <p>Explore how Natural Language Processing is evolving to understand human emotion and context better than ever — and what that means for your support stack.</p>
+                        <div class="article-meta">
+                            <span>June 2026</span>
+                            <span>·</span>
+                            <span>6 min read</span>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="{{ url_for('article_nlp2') }}" class="article-card-link" data-category="NLP">
+                    <article class="article-card">
+                        <p class="uppercase-label">Natural Language Processing</p>
+                        <h3>Sentiment Analysis in E-Commerce</h3>
+                        <p>How we helped a major retail brand increase conversions by 15% using real-time sentiment analysis on user reviews.</p>
+                        <div class="article-meta">
+                            <span>May 2026</span>
+                            <span>·</span>
+                            <span>4 min read</span>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="{{ url_for('article_ml') }}" class="article-card-link" data-category="Machine Learning">
+                    <article class="article-card">
+                        <p class="uppercase-label">Machine Learning</p>
+                        <h3>Machine Learning for Small Businesses</h3>
+                        <p>Demystifying AI for startups and SMEs. Discover practical applications you can implement today — no PhD required.</p>
+                        <div class="article-meta">
+                            <span>May 2026</span>
+                            <span>·</span>
+                            <span>4 min read</span>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="{{ url_for('article_ml2') }}" class="article-card-link" data-category="Machine Learning">
+                    <article class="article-card">
+                        <p class="uppercase-label">Machine Learning</p>
+                        <h3>Predictive Maintenance for Smart Factories</h3>
+                        <p>Stop fixing machines after they break. Learn how to train ML models on IoT sensor data to predict failures weeks in advance.</p>
+                        <div class="article-meta">
+                            <span>February 2026</span>
+                            <span>·</span>
+                            <span>6 min read</span>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="{{ url_for('article_cv') }}" class="article-card-link" data-category="Computer Vision">
+                    <article class="article-card">
+                        <p class="uppercase-label">Computer Vision</p>
+                        <h3>Automated Quality Control with Computer Vision</h3>
+                        <p>How manufacturing and retail teams are using visual AI to detect defects, count inventory, and reduce human error on the production line.</p>
+                        <div class="article-meta">
+                            <span>May 2026</span>
+                            <span>·</span>
+                            <span>5 min read</span>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="{{ url_for('article_cv2') }}" class="article-card-link" data-category="Computer Vision">
+                    <article class="article-card">
+                        <p class="uppercase-label">Computer Vision</p>
+                        <h3>Facial Recognition: Ethics and Implementation</h3>
+                        <p>A deep dive into the ethical considerations and technical challenges of deploying facial recognition in public spaces.</p>
+                        <div class="article-meta">
+                            <span>January 2026</span>
+                            <span>·</span>
+                            <span>9 min read</span>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="{{ url_for('article_compliance') }}" class="article-card-link" data-category="Compliance">
+                    <article class="article-card">
+                        <p class="uppercase-label">Compliance</p>
+                        <h3>SOC 2 Automation: A Practical Guide</h3>
+                        <p>Everything you need to know about automating SOC 2 evidence collection, continuous monitoring, and audit preparation with AI.</p>
+                        <div class="article-meta">
+                            <span>April 2026</span>
+                            <span>·</span>
+                            <span>7 min read</span>
+                        </div>
+                    </article>
+                </a>
+
+                <a href="{{ url_for('article_product') }}" class="article-card-link" data-category="Product">
+                    <article class="article-card">
+                        <p class="uppercase-label">Product</p>
+                        <h3>Building an AI Onboarding Assistant: Lessons Learned</h3>
+                        <p>Behind the scenes of how we built our flagship onboarding product — the architecture decisions, failures, and breakthroughs.</p>
+                        <div class="article-meta">
+                            <span>March 2026</span>
+                            <span>·</span>
+                            <span>8 min read</span>
+                        </div>
+                    </article>
+                </a>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="blog-sidebar">
+                <div class="sidebar-box">
+                    <h4>Topics</h4>
+                    <div class="topic-list">
+                        <span class="topic-tag">Machine Learning</span>
+                        <span class="topic-tag">NLP</span>
+                        <span class="topic-tag">Computer Vision</span>
+                        <span class="topic-tag">Automation</span>
+                        <span class="topic-tag">Compliance</span>
+                        <span class="topic-tag">Product</span>
+                        <span class="topic-tag">Case Studies</span>
+                        <span class="topic-tag">Engineering</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-box newsletter-box">
+                    <h4>Stay in the loop</h4>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.8rem;">Get AI insights and product updates — no spam, unsubscribe anytime.</p>
+                    <input type="email" placeholder="you@company.com">
+                    <button class="btn-primary btn-block btn-small">Subscribe</button>
+                </div>
+
+                <div class="sidebar-box">
+                    <h4>Most read</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+                        <a href="{{ url_for('article_nlp') }}" style="font-size: 0.88rem; font-weight: 600;">The Future of NLP in Customer Service</a>
+                        <a href="{{ url_for('article_ml') }}" style="font-size: 0.88rem; font-weight: 600;">Machine Learning for Small Businesses</a>
+                        <a href="{{ url_for('article_compliance') }}" style="font-size: 0.88rem; font-weight: 600;">SOC 2 Automation: A Practical Guide</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
