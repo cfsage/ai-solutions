@@ -28,11 +28,6 @@
                 <a href="{{ url_for('articles') }}">Blog</a>
                 <a href="{{ url_for('gallery') }}">Gallery</a>
                 <a href="{{ url_for('contact') }}" class="btn-nav">Contact us</a>
-                {% if session.get('admin_logged_in') %}
-                <a href="{{ url_for('admin_dashboard') }}" class="admin-link">Dashboard</a>
-                {% else %}
-                <a href="{{ url_for('admin_login') }}" class="admin-link">Admin</a>
-                {% endif %}
             </nav>
         </div>
     </header>
