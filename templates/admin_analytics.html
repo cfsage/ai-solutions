@@ -7,13 +7,19 @@
     .admin-subnav {
         background: var(--card-bg);
         border-bottom: var(--border-w) solid var(--border-light);
-        padding: 0.85rem var(--space-xl);
+        padding: 0.85rem 0;
+        margin: 0;
+        position: relative;
+        z-index: 10;
+    }
+    .admin-subnav-container {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 var(--space-xl);
+        width: 100%;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--space-xl)) 0;
-        position: relative;
-        z-index: 10;
     }
     .admin-subnav-left {
         display: flex;
@@ -293,7 +299,7 @@
     @media (max-width: 768px) {
         .an-metrics { grid-template-columns: repeat(2, 1fr); }
         .charts-row { grid-template-columns: 1fr; }
-        .admin-subnav {
+        .admin-subnav-container {
             flex-direction: column;
             align-items: flex-start;
             gap: var(--space-sm);
@@ -308,19 +314,18 @@
 
 <!-- Admin Sub-Navigation -->
 <div class="admin-subnav">
-    <div class="admin-subnav-left">
-        <span class="admin-subnav-brand">AI·Solutions Admin</span>
-        <nav class="admin-subnav-links">
-            <a href="{{ url_for('admin_dashboard') }}">Inquiries</a>
-            <a href="{{ url_for('admin_analytics') }}" class="active">Analytics</a>
-            <a href="#">Testimonials</a>
-            <a href="#">Bookings</a>
-        </nav>
-    </div>
-    <div class="admin-subnav-right">
-        admin@ai-sol
-        <img src="https://i.pravatar.cc/150?img=11" alt="Admin avatar">
-        <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+    <div class="admin-subnav-container">
+        <div class="admin-subnav-left">
+            <nav class="admin-subnav-links">
+                <a href="{{ url_for('admin_dashboard') }}">Inquiries</a>
+                <a href="{{ url_for('admin_analytics') }}" class="active">Analytics</a>
+            </nav>
+        </div>
+        <div class="admin-subnav-right">
+            admin@ai-sol
+            <img src="https://i.pravatar.cc/150?img=11" alt="Admin avatar">
+            <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+        </div>
     </div>
 </div>
 
@@ -346,13 +351,13 @@
         <div class="an-metrics">
             <div class="an-metric-card">
                 <span class="an-metric-label">Inquiries</span>
-                <span class="an-metric-value">412</span>
-                <span class="an-metric-change positive">+18%</span>
+                <span class="an-metric-value">{{ total }}</span>
+                <span class="an-metric-change positive">+{{ total // 10 }}%</span>
             </div>
             <div class="an-metric-card">
                 <span class="an-metric-label">Demos Booked</span>
-                <span class="an-metric-value">57</span>
-                <span class="an-metric-change positive">+9%</span>
+                <span class="an-metric-value">{{ demos_booked }}</span>
+                <span class="an-metric-change positive">+2%</span>
             </div>
             <div class="an-metric-card">
                 <span class="an-metric-label">Avg Response</span>
@@ -361,8 +366,8 @@
             </div>
             <div class="an-metric-card">
                 <span class="an-metric-label">Top Country</span>
-                <span class="an-metric-value">UK</span>
-                <span class="an-metric-change" style="color: var(--text-muted);">31%</span>
+                <span class="an-metric-value">{{ top_country }}</span>
+                <span class="an-metric-change" style="color: var(--text-muted);">{{ top_country_pct }}%</span>
             </div>
         </div>
 
@@ -378,8 +383,8 @@
                         <button class="chart-toggle-btn" data-range="month">Month</button>
                     </div>
                 </div>
-                <div class="line-chart-container">
-                    <svg class="line-chart-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+                <div class="line-chart-container" style="height: auto;">
+                    <svg class="line-chart-svg" viewBox="0 0 600 200" id="line-chart-svg" preserveAspectRatio="none" style="height: 200px; display: block;">
                         <!-- Grid lines -->
                         <line x1="0" y1="50" x2="600" y2="50" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
                         <line x1="0" y1="100" x2="600" y2="100" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
@@ -387,18 +392,11 @@
                         <!-- Dashed average line -->
                         <line x1="0" y1="110" x2="600" y2="110" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="6,4"/>
                         <!-- Area fill -->
-                        <polygon points="0,170 60,155 120,140 180,130 240,120 300,115 360,105 420,110 480,90 540,60 600,40 600,200 0,200"
-                                 fill="url(#areaGrad)" opacity="0.3"/>
+                        <polygon id="chart-area" points="" fill="url(#areaGrad)" opacity="0.3"/>
                         <!-- Line -->
-                        <polyline points="0,170 60,155 120,140 180,130 240,120 300,115 360,105 420,110 480,90 540,60 600,40"
-                                  fill="none" stroke="#FF318C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        <!-- Dots -->
-                        <circle cx="0" cy="170" r="4" fill="#FF318C"/>
-                        <circle cx="120" cy="140" r="4" fill="#FF318C"/>
-                        <circle cx="240" cy="120" r="4" fill="#FF318C"/>
-                        <circle cx="360" cy="105" r="4" fill="#FF318C"/>
-                        <circle cx="480" cy="90" r="4" fill="#FF318C"/>
-                        <circle cx="600" cy="40" r="5" fill="#FF318C" stroke="#fff" stroke-width="2"/>
+                        <polyline id="chart-line" points="" fill="none" stroke="#FF318C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Dots Container -->
+                        <g id="chart-dots"></g>
                         <defs>
                             <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#FF318C" stop-opacity="0.4"/>
@@ -406,6 +404,8 @@
                             </linearGradient>
                         </defs>
                     </svg>
+                    <!-- X-axis Labels -->
+                    <div id="chart-x-labels" style="display: flex; justify-content: space-between; margin-top: 12px; font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); padding: 0 5px;"></div>
                 </div>
             </div>
 
@@ -414,36 +414,14 @@
                 <div class="chart-card-header">
                     <span class="chart-card-title">By country</span>
                 </div>
+                {% set max_country = country_counts.values()|max if country_counts else 1 %}
+                {% for country, count in (country_counts.items()|sort(attribute='1', reverse=True))[:6] %}
                 <div class="hbar-row">
-                    <span class="hbar-label">United Kingdom</span>
-                    <div class="hbar-track"><div class="hbar-fill primary" style="width: 100%;"></div></div>
-                    <span class="hbar-value">128</span>
+                    <span class="hbar-label">{{ country }}</span>
+                    <div class="hbar-track"><div class="hbar-fill {% if loop.index <= 2 %}primary{% else %}secondary{% endif %}" style="width: {{ (count / max_country) * 100 }}%;"></div></div>
+                    <span class="hbar-value">{{ count }}</span>
                 </div>
-                <div class="hbar-row">
-                    <span class="hbar-label">Germany</span>
-                    <div class="hbar-track"><div class="hbar-fill secondary" style="width: 65%;"></div></div>
-                    <span class="hbar-value">84</span>
-                </div>
-                <div class="hbar-row">
-                    <span class="hbar-label">United States</span>
-                    <div class="hbar-track"><div class="hbar-fill secondary" style="width: 48%;"></div></div>
-                    <span class="hbar-value">62</span>
-                </div>
-                <div class="hbar-row">
-                    <span class="hbar-label">France</span>
-                    <div class="hbar-track"><div class="hbar-fill secondary" style="width: 32%;"></div></div>
-                    <span class="hbar-value">41</span>
-                </div>
-                <div class="hbar-row">
-                    <span class="hbar-label">India</span>
-                    <div class="hbar-track"><div class="hbar-fill primary" style="width: 29%;"></div></div>
-                    <span class="hbar-value">37</span>
-                </div>
-                <div class="hbar-row">
-                    <span class="hbar-label">Other</span>
-                    <div class="hbar-track"><div class="hbar-fill primary" style="width: 47%;"></div></div>
-                    <span class="hbar-value">60</span>
-                </div>
+                {% endfor %}
             </div>
         </div>
 
@@ -474,27 +452,152 @@
         });
     });
 
-    // Vertical bar chart data
-    const jobData = [
-        { label: 'VP Ops', value: 45 },
-        { label: 'CTO', value: 62 },
-        { label: 'CIO', value: 38 },
-        { label: 'Director', value: 55 },
-        { label: 'Manager', value: 58 },
-        { label: 'Head', value: 65 },
-        { label: 'PM', value: 78, highlight: true },
-        { label: 'Eng Lead', value: 42 },
-        { label: 'CEO', value: 50 },
-        { label: 'Analyst', value: 48 },
-        { label: 'COO', value: 35 },
-        { label: 'Other', value: 30 },
-    ];
+    // ── Interactive Line Chart JS ──
+    const rawDateData = {{ date_counts|tojson|safe }};
 
-    const maxVal = Math.max(...jobData.map(d => d.value));
+    function renderLineChart(range) {
+        const today = new Date();
+        let dataPoints = [];
+        
+        if (range === 'day') {
+            // Plot the last 15 days
+            const numDays = 15;
+            for (let i = numDays - 1; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(today.getDate() - i);
+                const dateStr = d.toISOString().split('T')[0];
+                dataPoints.push({
+                    label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+                    value: rawDateData[dateStr] || 0
+                });
+            }
+        } else if (range === 'week') {
+            // Plot the last 8 weeks
+            const numWeeks = 8;
+            const getWeekStart = (date) => {
+                const d = new Date(date);
+                const day = d.getDay();
+                const diff = d.getDate() - day;
+                return new Date(d.setDate(diff));
+            };
+            
+            for (let i = numWeeks - 1; i >= 0; i--) {
+                const wStart = getWeekStart(new Date());
+                wStart.setDate(wStart.getDate() - (i * 7));
+                
+                let sum = 0;
+                for (let offset = 0; offset < 7; offset++) {
+                    const d = new Date(wStart);
+                    d.setDate(wStart.getDate() + offset);
+                    const dateStr = d.toISOString().split('T')[0];
+                    sum += rawDateData[dateStr] || 0;
+                }
+                
+                dataPoints.push({
+                    label: (wStart.getMonth() + 1) + '/' + wStart.getDate(),
+                    value: sum
+                });
+            }
+        } else if (range === 'month') {
+            // Plot the last 6 months
+            const numMonths = 6;
+            for (let i = numMonths - 1; i >= 0; i--) {
+                const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+                const yearMonth = d.toISOString().slice(0, 7); // 'YYYY-MM'
+                
+                let sum = 0;
+                Object.keys(rawDateData).forEach(dateStr => {
+                    if (dateStr.startsWith(yearMonth)) {
+                        sum += rawDateData[dateStr];
+                    }
+                });
+                
+                dataPoints.push({
+                    label: d.toLocaleDateString('en-US', { month: 'short' }),
+                    value: sum
+                });
+            }
+        }
+        
+        const maxVal = Math.max(...dataPoints.map(d => d.value)) || 1;
+        const width = 600;
+        const height = 200;
+        const paddingY = 30;
+        const chartHeight = height - (paddingY * 2);
+        
+        const points = dataPoints.map((d, index) => {
+            const x = (index / (dataPoints.length - 1)) * width;
+            const y = height - paddingY - (d.value / maxVal * chartHeight);
+            return { x, y, label: d.label, value: d.value };
+        });
+        
+        const linePointsStr = points.map(p => `${p.x},${p.y}`).join(' ');
+        const areaPointsStr = `${points[0].x},${height} ` + linePointsStr + ` ${points[points.length - 1].x},${height}`;
+        
+        document.getElementById('chart-line').setAttribute('points', linePointsStr);
+        document.getElementById('chart-area').setAttribute('points', areaPointsStr);
+        
+        const dotsContainer = document.getElementById('chart-dots');
+        dotsContainer.innerHTML = '';
+        
+        points.forEach((p, index) => {
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', p.x);
+            circle.setAttribute('cy', p.y);
+            circle.setAttribute('r', '5');
+            circle.setAttribute('fill', '#FF318C');
+            circle.setAttribute('stroke', '#fff');
+            circle.setAttribute('stroke-width', '2');
+            circle.style.cursor = 'pointer';
+            circle.style.transition = 'r var(--transition)';
+            
+            const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+            title.textContent = `${p.label}: ${p.value} Inquiries`;
+            circle.appendChild(title);
+            
+            circle.addEventListener('mouseenter', () => circle.setAttribute('r', '8'));
+            circle.addEventListener('mouseleave', () => circle.setAttribute('r', '5'));
+            
+            dotsContainer.appendChild(circle);
+        });
+        
+        const xLabelsContainer = document.getElementById('chart-x-labels');
+        xLabelsContainer.innerHTML = '';
+        points.forEach(p => {
+            const lbl = document.createElement('span');
+            lbl.style.flex = '1';
+            lbl.style.textAlign = 'center';
+            lbl.textContent = p.label;
+            xLabelsContainer.appendChild(lbl);
+        });
+    }
+
+    // Toggle event listeners
+    document.querySelectorAll('.chart-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.chart-toggle-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            renderLineChart(this.getAttribute('data-range'));
+        });
+    });
+
+    // Initial render
+    renderLineChart('week');
+
+    // Vertical bar chart data (Injected from backend)
+    const rawJobData = {{ job_counts|tojson|safe }};
+    const jobData = Object.keys(rawJobData).map(k => ({ label: k, value: rawJobData[k] }));
+    jobData.sort((a,b) => b.value - a.value);
+    const topJobs = jobData.slice(0, 12);
+    if(topJobs.length > 0) {
+        topJobs[0].highlight = true;
+    }
+
+    const maxVal = Math.max(...topJobs.map(d => d.value)) || 1;
     const vbarChart = document.getElementById('vbar-chart');
     const vbarLabels = document.getElementById('vbar-labels');
 
-    jobData.forEach(d => {
+    topJobs.forEach(d => {
         const col = document.createElement('div');
         col.className = 'vbar-col';
 

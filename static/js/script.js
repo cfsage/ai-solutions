@@ -70,26 +70,39 @@ document.addEventListener('DOMContentLoaded', () => {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     };
 
-    const botResponses = [
-        "Thanks for reaching out! Our team specialises in ML, NLP, and automation solutions. Would you like to book a demo?",
-        "Great question! We offer solutions for onboarding, support, knowledge management, analytics, and compliance.",
-        "I'd be happy to connect you with our team. You can fill out the contact form, or I can share more about our case studies.",
-        "Our AI solutions have helped enterprises reduce support tickets by 94% and save 12 minutes per employee per day.",
-        "Would you like to see how companies like NorthBank and TechCorp have benefited from our platform?",
-    ];
-
-    let responseIndex = 0;
-
-    const handleSend = () => {
+    const handleSend = async () => {
         const text = chatInput.value.trim();
         if (text) {
             appendMessage(text, 'user');
             chatInput.value = '';
 
-            setTimeout(() => {
-                appendMessage(botResponses[responseIndex % botResponses.length], 'bot');
-                responseIndex++;
-            }, 800);
+            // show a typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.classList.add('bot-message');
+            typingDiv.textContent = 'Typing...';
+            typingDiv.id = 'typing-indicator';
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await response.json();
+                
+                // remove typing indicator
+                const indicator = document.getElementById('typing-indicator');
+                if (indicator) indicator.remove();
+
+                appendMessage(data.response || "Sorry, no response.", 'bot');
+            } catch (error) {
+                console.error("Chat error:", error);
+                const indicator = document.getElementById('typing-indicator');
+                if (indicator) indicator.remove();
+                appendMessage("Sorry, I'm having trouble connecting to the server.", 'bot');
+            }
         }
     };
 

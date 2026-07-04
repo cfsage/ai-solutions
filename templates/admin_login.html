@@ -3,6 +3,9 @@
 
 {% block content %}
 <style>
+    body {
+        background: url('{{ url_for("static", filename="images/abstract_bg.png") }}') center/cover no-repeat fixed;
+    }
     .admin-login-split {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -27,7 +30,7 @@
 
     .admin-login-brand h2 {
         font-size: 1.8rem;
-        font-weight: 800;
+        font-weight: 500;
         margin-bottom: var(--space-sm);
     }
 
@@ -118,8 +121,8 @@
                 <h3>Sign in</h3>
                 <form action="{{ url_for('admin_login') }}" method="POST">
                     <div class="form-group">
-                        <label for="username">Email</label>
-                        <input type="text" id="username" name="username" class="form-control" placeholder="you@ai-solutions.com" required>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="you@ai-solutions.com" required>
                     </div>
                     <div class="form-group">
                         <label for="password">Password</label>

@@ -7,13 +7,19 @@
     .admin-subnav {
         background: var(--card-bg);
         border-bottom: var(--border-w) solid var(--border-light);
-        padding: 0.85rem var(--space-xl);
+        padding: 0.85rem 0;
+        margin: 0;
+        position: relative;
+        z-index: 10;
+    }
+    .admin-subnav-container {
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding: 0 var(--space-xl);
+        width: 100%;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin: calc(-1 * var(--space-3xl)) calc(-1 * var(--space-xl)) 0;
-        position: relative;
-        z-index: 10;
     }
     .admin-subnav-left {
         display: flex;
@@ -509,7 +515,7 @@
     }
 
     @media (max-width: 768px) {
-        .admin-subnav {
+        .admin-subnav-container {
             flex-direction: column;
             align-items: flex-start;
             gap: var(--space-sm);
@@ -531,19 +537,18 @@
 
 <!-- Admin Sub-Navigation (inside the page, below main nav) -->
 <div class="admin-subnav">
-    <div class="admin-subnav-left">
-        <span class="admin-subnav-brand">AI·Solutions Admin</span>
-        <nav class="admin-subnav-links">
-            <a href="{{ url_for('admin_dashboard') }}" class="active">Inquiries</a>
-            <a href="{{ url_for('admin_analytics') }}">Analytics</a>
-            <a href="#">Testimonials</a>
-            <a href="#">Bookings</a>
-        </nav>
-    </div>
-    <div class="admin-subnav-right">
-        admin@ai-sol
-        <img src="https://i.pravatar.cc/150?img=11" alt="Admin avatar">
-        <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+    <div class="admin-subnav-container">
+        <div class="admin-subnav-left">
+            <nav class="admin-subnav-links">
+                <a href="{{ url_for('admin_dashboard') }}" class="active">Inquiries</a>
+                <a href="{{ url_for('admin_analytics') }}">Analytics</a>
+            </nav>
+        </div>
+        <div class="admin-subnav-right">
+            admin@ai-sol
+            <img src="https://i.pravatar.cc/150?img=11" alt="Admin avatar">
+            <a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+        </div>
     </div>
 </div>
 
@@ -612,24 +617,24 @@
                 </thead>
                 <tbody>
                     {% for contact in contacts %}
-                    <tr>
-                        <td><input type="checkbox"></td>
+                    <tr onclick='openPanel({{ contact|tojson|safe }})'>
+                        <td onclick="event.stopPropagation()"><input type="checkbox"></td>
                         <td>
                             <span class="cell-name">{{ contact.name }}</span>
                             <span class="cell-company">{{ contact.company or 'N/A' }}</span>
                         </td>
                         <td>{{ contact.country or 'N/A' }}</td>
                         <td>{{ contact.job_title or 'N/A' }}</td>
-                        <td>{{ contact.timestamp }}</td>
+                        <td>{{ contact.timestamp.split(' ')[0] if contact.timestamp else 'N/A' }}</td>
                         <td>
-                            {% if contact.id % 4 == 0 %}
-                                <span class="tag tag-priority">priority</span>
-                            {% elif contact.id % 4 == 1 %}
-                                <span class="tag tag-new">new</span>
-                            {% elif contact.id % 4 == 2 %}
-                                <span class="tag tag-followup">follow-up</span>
+                            {% if contact.tags %}
+                                {% for tag in contact.tags.split(',') %}
+                                    {% if tag %}
+                                    <span class="tag tag-{{ tag|trim }}">{{ tag|trim }}</span>
+                                    {% endif %}
+                                {% endfor %}
                             {% else %}
-                                <span class="tag tag-contacted">contacted</span>
+                                <span class="tag tag-{{ contact.status }}">{{ contact.status }}</span>
                             {% endif %}
                         </td>
                     </tr>
@@ -714,38 +719,19 @@
         <!-- Right Col -->
         <div class="sp-col-right">
             <div class="sp-section-title">Activity</div>
-            <div class="sp-activity-list">
-                <div class="sp-activity-item">
-                    <div class="sp-activity-time">14:02</div>
-                    <div class="sp-activity-text">Form submitted via /contact</div>
-                </div>
-                <div class="sp-activity-item">
-                    <div class="sp-activity-time">14:02</div>
-                    <div class="sp-activity-text">Confirmation email sent → user</div>
-                </div>
-                <div class="sp-activity-item">
-                    <div class="sp-activity-time">14:05</div>
-                    <div class="sp-activity-text">Auto-tagged: priority</div>
-                </div>
-                <div class="sp-activity-item">
-                    <div class="sp-activity-time">14:30</div>
-                    <div class="sp-activity-text">Assigned to Sam Patel</div>
-                </div>
-                <div class="sp-activity-item">
-                    <div class="sp-activity-time">—</div>
-                    <div class="sp-activity-text">(awaiting first reply)</div>
-                </div>
+            <div class="sp-activity-list" id="sp-activity-list">
+                <!-- Populated by JS -->
             </div>
 
             <div class="sp-section-title">Reply</div>
             <div class="sp-reply-box">
-                <textarea class="sp-reply-area" placeholder="Type a reply... (templates available)"></textarea>
+                <textarea class="sp-reply-area" id="sp-reply-text" placeholder="Type a reply..."></textarea>
                 <div class="sp-reply-controls">
                     <div style="display: flex; gap: 0.4rem;">
                         <button class="sp-btn-outline">Templates ▾</button>
                         <button class="sp-btn-outline">Schedule call</button>
                     </div>
-                    <button class="sp-btn-primary">Send reply</button>
+                    <button class="sp-btn-primary" id="sp-send-reply-btn">Send reply</button>
                 </div>
             </div>
         </div>
@@ -776,9 +762,11 @@
     const overlay = document.getElementById('sp-overlay');
     const panel = document.getElementById('side-panel');
     const closeBtn = document.getElementById('sp-close');
+    let currentContactId = null;
 
     function openPanel(contact) {
         if (!contact) return;
+        currentContactId = contact.id;
         
         document.getElementById('sp-name').textContent = contact.name || 'Unknown';
         document.getElementById('sp-subtitle').textContent = (contact.job_title || 'Unknown') + ' · ' + (contact.company || 'Unknown') + ' · ' + (contact.country || 'Unknown');
@@ -787,9 +775,42 @@
         document.getElementById('sp-received').textContent = contact.timestamp || 'N/A';
         document.getElementById('sp-job-details').textContent = contact.job_details || 'No details provided.';
         
-        // Update URL randomly for visual demo
-        const randomId = Math.floor(Math.random() * 8000) + 1000;
-        document.getElementById('sp-url').textContent = 'admin.ai-solutions.com/inquiries/' + randomId;
+        document.getElementById('sp-url').textContent = 'admin.ai-solutions.com/inquiries/' + contact.id;
+
+        // Populate Activity Log
+        const activityList = document.getElementById('sp-activity-list');
+        activityList.innerHTML = '';
+        
+        // Add form submission activity
+        const timeStr = contact.timestamp ? contact.timestamp.split(' ')[1].substring(0,5) : '--:--';
+        activityList.innerHTML += `
+            <div class="sp-activity-item">
+                <div class="sp-activity-time">${timeStr}</div>
+                <div class="sp-activity-text">Form submitted via /contact</div>
+            </div>
+        `;
+        
+        if (contact.tags) {
+            activityList.innerHTML += `
+                <div class="sp-activity-item">
+                    <div class="sp-activity-time">${timeStr}</div>
+                    <div class="sp-activity-text">Auto-tagged: ${contact.tags}</div>
+                </div>
+            `;
+        }
+
+        // Add replies
+        if (contact.replies && contact.replies.length > 0) {
+            contact.replies.forEach(reply => {
+                const rTime = reply.timestamp ? reply.timestamp.split(' ')[1].substring(0,5) : '--:--';
+                activityList.innerHTML += `
+                    <div class="sp-activity-item">
+                        <div class="sp-activity-time" style="color: var(--accent); font-weight: bold;">${rTime}</div>
+                        <div class="sp-activity-text" style="color: var(--text-primary); font-style: normal;"><strong>Reply:</strong> ${reply.message}</div>
+                    </div>
+                `;
+            });
+        }
 
         overlay.classList.add('active');
         panel.classList.add('active');
@@ -799,6 +820,41 @@
         overlay.classList.remove('active');
         panel.classList.remove('active');
     }
+    
+    closeBtn.addEventListener('click', closePanel);
+    overlay.addEventListener('click', closePanel);
+
+    // Reply Logic
+    document.getElementById('sp-send-reply-btn').addEventListener('click', async () => {
+        const text = document.getElementById('sp-reply-text').value;
+        if (!text || !currentContactId) return;
+        
+        try {
+            const res = await fetch(`/api/admin/reply/${currentContactId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await res.json();
+            if (data.success) {
+                // Add to UI
+                const activityList = document.getElementById('sp-activity-list');
+                const rTime = data.reply.timestamp ? data.reply.timestamp.split(' ')[1].substring(0,5) : '--:--';
+                activityList.innerHTML += `
+                    <div class="sp-activity-item">
+                        <div class="sp-activity-time" style="color: var(--accent); font-weight: bold;">${rTime}</div>
+                        <div class="sp-activity-text" style="color: var(--text-primary); font-style: normal;"><strong>Reply:</strong> ${data.reply.message}</div>
+                    </div>
+                `;
+                document.getElementById('sp-reply-text').value = '';
+            } else {
+                alert('Failed to send reply: ' + (data.error || 'Unknown error'));
+            }
+        } catch (e) {
+            console.error(e);
+            alert('Error sending reply.');
+        }
+    });
 
     overlay.addEventListener('click', closePanel);
     closeBtn.addEventListener('click', closePanel);
